@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "name": "Juma Color Palette",
+  "version": "1.0.0",
+  "description": "Canonical color definitions for Juma theme inspired by Juma the dog.",
+  "author": "Victor D Bento <https://github.com/bentodvictor>",
+  "colors": {
+    "base": {
+      "editor_bg": {
+        "hex": "#1B1712",
+        "description": "Main editor & workbench softened low-contrast dark brown background"
+      },
+      "sidebar_bg": {
+        "hex": "#191510",
+        "description": "Side bar & list background"
+      },
+      "activitybar_bg": {
+        "hex": "#171310",
+        "description": "Activity bar background"
+      },
+      "panel_bg": {
+        "hex": "#1F1A15",
+        "description": "Bottom panel & terminal background"
+      },
+      "line_highlight": {
+        "hex": "#241E1666",
+        "description": "Current active line highlight background"
+      },
+      "selection": {
+        "hex": "#3A2E1EAA",
+        "description": "Selected text background"
+      }
+    },
+    "text": {
+      "main": {
+        "hex": "#E7DAC3",
+        "description": "Foreground text, standard code and variables"
+      },
+      "muted": {
+        "hex": "#C9B896",
+        "description": "Secondary foreground text and sidebar section headers"
+      },
+      "subtle": {
+        "hex": "#9C8B6F",
+        "description": "Description foreground"
+      },
+      "disabled": {
+        "hex": "#5F5443",
+        "description": "Disabled UI elements and line numbers"
+      }
+    },
+    "syntax": {
+      "keywords": {
+        "hex": "#E3A857",
+        "description": "Control structures, keywords (if, return, class, const)"
+      },
+      "functions": {
+        "hex": "#D99A4E",
+        "description": "Functions, method declarations, and calls"
+      },
+      "strings": {
+        "hex": "#D8C9A3",
+        "description": "String literals, character values"
+      },
+      "comments": {
+        "hex": "#7A6C55",
+        "description": "Opaque desaturated brown for comments"
+      },
+      "types": {
+        "hex": "#C97D3D",
+        "description": "Types, classes, structures, and interfaces"
+      },
+      "constants": {
+        "hex": "#DD9B5B",
+        "description": "Constants, numbers, booleans, and enum members"
+      }
+    },
+    "status": {
+      "error": {
+        "hex": "#C6634A",
+        "description": "Earthy red for errors (avoids harsh visual shock)"
+      },
+      "warning": {
+        "hex": "#DD9B5B",
+        "description": "Muted amber for warnings"
+      },
+      "info": {
+        "hex": "#E3A857",
+        "description": "Informational accent"
+      }
+    }
+  }
+}

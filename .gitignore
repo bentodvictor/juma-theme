@@ -1,0 +1,13 @@
+# Dependencies & build outputs
+node_modules/
+*.vsix
+.vscode-test/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*.tmp
+
+# IDE / Editor configuration
+.vscode/
+.idea/

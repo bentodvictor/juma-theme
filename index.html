@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juma Dev Theme 🐾 — Web Specimen & Playground</title>
+  <meta name="description" content="Interactive web specimen for Juma Dev Theme — an ergonomic, warm-sepia dark theme inspired by Juma the dog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #1B1712;
+      --bg-surface: #191510;
+      --bg-card: #241E16;
+      --bg-hover: #2F271D;
+      --border-color: #3A2E1E;
+      --fg-main: #E7DAC3;
+      --fg-muted: #C9B896;
+      --fg-subtle: #9C8B6F;
+      --accent-gold: #E3A857;
+      --accent-amber: #D99A4E;
+      --accent-cream: #D8C9A3;
+      --accent-comment: #7A6C55;
+      --accent-error: #C6634A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--fg-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .badge-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--accent-gold);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      color: var(--fg-main);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    p.subtitle {
+      font-size: 1.15rem;
+      color: var(--fg-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .mascot-container {
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .mascot-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-gold);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      border-radius: 8px 8px 0 0;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+      font-weight: 600;
+    }
+
+    select, input[type="range"] {
+      background: var(--bg-card);
+      color: var(--fg-main);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--fg-subtle);
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--bg-card);
+      color: var(--accent-gold);
+    }
+
+    .editor-window {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 1.5rem;
+      overflow-x: auto;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    pre code {
+      font-family: 'Neni Mono', 'Fira Code', 'JetBrains Mono', monospace;
+      font-size: 15px;
+      white-space: pre;
+    }
+
+    /* Syntax Highlighting Classes matching Juma Dark */
+    .k { color: #E3A857; font-weight: 600; } /* Keyword */
+    .f { color: #D99A4E; } /* Function */
+    .s { color: #D8C9A3; } /* String */
+    .c { color: #7A6C55; font-style: italic; } /* Comment */
+    .n { color: #DD9B5B; } /* Number/Constant */
+    .t { color: #C97D3D; } /* Type */
+    .v { color: #E7DAC3; } /* Variable */
+    .e { color: #C6634A; } /* Error */
+
+    section {
+      margin-top: 4rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      color: var(--fg-main);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .color-preview {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+
+    .swatch-info strong {
+      display: block;
+      color: var(--fg-main);
+      font-size: 0.95rem;
+    }
+
+    .swatch-info code {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--fg-subtle);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 Juma Dev Theme</h1>
+    <p class="subtitle">An ergonomic, warm-sepia dark theme for developers inspired by Juma the dog.</p>
+    
+    <div class="mascot-container">
+      <img src="assets/Juma.jpg" alt="Juma the Mascot" class="mascot-img" onerror="this.src='assets/icon.jpg'">
+    </div>
+
+    <div class="badge-bar">
+      <a href="https://github.com/bentodvictor/juma-theme" class="badge">GitHub Repo</a>
+      <a href="palette/colors.json" class="badge">Palette JSON</a>
+      <a href="LICENSE" class="badge">MIT License</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>💻 Interactive Code Playground</h2>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>Language:</label>
+          <button class="tab-btn active" onclick="setLang('python')">Python</button>
+          <button class="tab-btn" onclick="setLang('js')">JavaScript</button>
+          <button class="tab-btn" onclick="setLang('rust')">Rust</button>
+        </div>
+
+        <div class="control-group">
+          <label for="fontSelect">Font Family:</label>
+          <select id="fontSelect" onchange="changeFont(this.value)">
+            <option value="'Neni Mono', monospace">'Neni Mono', monospace</option>
+            <option value="'Fira Code', monospace">'Fira Code', monospace</option>
+            <option value="'JetBrains Mono', monospace">'JetBrains Mono', monospace</option>
+            <option value="monospace">System Monospace</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="fontSize">Font Size: <span id="sizeVal">15px</span></label>
+          <input type="range" id="fontSize" min="12" max="22" value="15" oninput="changeSize(this.value)">
+        </div>
+      </div>
+
+      <div class="editor-window">
+        <pre><code id="codeSnippet"></code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎨 Color Palette Swatches (Click to copy Hex)</h2>
+      <div class="swatch-grid">
+        <div class="swatch-card" onclick="copyHex('#1B1712')">
+          <div class="color-preview" style="background: #1B1712;"></div>
+          <div class="swatch-info">
+            <strong>Main Background</strong>
+            <code>#1B1712</code>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#E7DAC3')">
+          <div class="color-preview" style="background: #E7DAC3;"></div>
+          <div class="swatch-info">
+            <strong>Foreground Text</strong>
+            <code>#E7DAC3</code>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#E3A857')">
+          <div class="color-preview" style="background: #E3A857;"></div>
+          <div class="swatch-info">
+            <strong>Keywords / Control</strong>
+            <code>#E3A857</code>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#D99A4E')">
+          <div class="color-preview" style="background: #D99A4E;"></div>
+          <div class="swatch-info">
+            <strong>Functions & Methods</strong>
+            <code>#D99A4E</code>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#D8C9A3')">
+          <div class="color-preview" style="background: #D8C9A3;"></div>
+          <div class="swatch-info">
+            <strong>Strings</strong>
+            <code>#D8C9A3</code>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#7A6C55')">
+          <div class="color-preview" style="background: #7A6C55;"></div>
+          <div class="swatch-info">
+            <strong>Comments</strong>
+            <code>#7A6C55</code>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#C6634A')">
+          <div class="color-preview" style="background: #C6634A;"></div>
+          <div class="swatch-info">
+            <strong>Earthy Errors</strong>
+            <code>#C6634A</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Inspired by <strong>Juma</strong> 🐾 & Created with ❤️ by <a href="https://github.com/bentodvictor">Victor D Bento</a></p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">Pairs seamlessly with the <a href="https://github.com/bentodvictor/neni-mono">Neni Mono Font</a>.</p>
+  </footer>
+
+  <script>
+    const snippets = {
+      python: `<span class="c"># Juma Dev Theme — Python Specimen</span>
+<span class="k">class</span> <span class="t">Companion</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="v">self</span>, <span class="v">name</span>: <span class="t">str</span>, <span class="v">treats</span>: <span class="t">int</span> = <span class="n">10</span>):
+        <span class="v">self</span>.<span class="v">name</span> = <span class="v">name</span>
+        <span class="v">self</span>.<span class="v">treats</span> = <span class="v">treats</span>
+
+    <span class="k">def</span> <span class="f">give_affection</span>(<span class="v">self</span>) -> <span class="t">str</span>:
+        <span class="k">if</span> <span class="v">self</span>.<span class="v">treats</span> > <span class="n">0</span>:
+            <span class="k">return</span> <span class="s">f"Happy tail wags from {self.name}! 🐾"</span>
+        <span class="k">return</span> <span class="s">"Need more treats first!"</span>
+
+<span class="v">juma</span> = <span class="t">Companion</span>(<span class="s">"Juma"</span>, <span class="v">treats</span>=<span class="n">100</span>)
+<span class="f">print</span>(<span class="v">juma</span>.<span class="f">give_affection</span>())`,
+
+      js: `<span class="c">// Juma Dev Theme — JavaScript Specimen</span>
+<span class="k">async function</span> <span class="f">loadJumaTheme</span>(<span class="v">config</span> = {}) {
+  <span class="k">const</span> <span class="v">palette</span> = {
+    <span class="v">bg</span>: <span class="s">"#1B1712"</span>,
+    <span class="v">fg</span>: <span class="s">"#E7DAC3"</span>,
+    <span class="v">gold</span>: <span class="s">"#E3A857"</span>
+  };
+
+  <span class="k">try</span> {
+    <span class="f">console</span>.<span class="f">log</span>(<span class="s">\`Applying \${config.themeName || "Juma Dark"}...\`</span>);
+    <span class="k">return</span> { <span class="v">status</span>: <span class="s">"success"</span>, <span class="v">palette</span> };
+  } <span class="k">catch</span> (<span class="v">err</span>) {
+    <span class="f">console</span>.<span class="f">error</span>(<span class="s">"Failed to load theme:"</span>, <span class="v">err</span>);
+  }
+}`,
+
+      rust: `<span class="c">// Juma Dev Theme — Rust Specimen</span>
+<span class="k">struct</span> <span class="t">Dog</span> {
+    <span class="v">name</span>: <span class="t">String</span>,
+    <span class="v">is_good_girl</span>: <span class="t">bool</span>,
+}
+
+<span class="k">impl</span> <span class="t">Dog</span> {
+    <span class="k">fn</span> <span class="f">new</span>(<span class="v">name</span>: &<span class="t">str</span>) -> <span class="t">Self</span> {
+        <span class="t">Dog</span> {
+            <span class="v">name</span>: <span class="v">name</span>.<span class="f">to_string</span>(),
+            <span class="v">is_good_girl</span>: <span class="k">true</span>,
+        }
+    }
+}`
+    };
+
+    function setLang(lang) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('codeSnippet').innerHTML = snippets[lang];
+    }
+
+    function changeFont(font) {
+      document.getElementById('codeSnippet').style.fontFamily = font;
+    }
+
+    function changeSize(size) {
+      document.getElementById('codeSnippet').style.fontSize = size + 'px';
+      document.getElementById('sizeVal').innerText = size + 'px';
+    }
+
+    function copyHex(hex) {
+      navigator.clipboard.writeText(hex);
+      alert(`Copied ${hex} to clipboard!`);
+    }
+
+    // Init with python snippet
+    document.getElementById('codeSnippet').innerHTML = snippets.python;
+  </script>
+</body>
+</html>

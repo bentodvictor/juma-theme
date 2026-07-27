@@ -1,0 +1,53 @@
+{
+  "name": "juma-theme",
+  "displayName": "Juma Theme",
+  "description": "An ergonomic, warm-sepia dark theme inspired by Juma the dog's colors.",
+  "version": "1.0.0",
+  "publisher": "bentodvictor",
+  "author": {
+    "name": "Victor D Bento",
+    "url": "https://github.com/bentodvictor"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.jpg",
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark-theme",
+    "juma",
+    "sepia",
+    "ergonomic",
+    "vscode"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bentodvictor/juma-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bentodvictor/juma-theme/issues"
+  },
+  "homepage": "https://github.com/bentodvictor/juma-theme#readme",
+  "categories": [
+    "Themes"
+  ],
+  "galleryBanner": {
+    "color": "#1B1712",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Juma Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vscode/juma-dark.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  }
+}
