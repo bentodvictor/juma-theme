@@ -1,94 +1,99 @@
-# Juma Dev Theme 🐾
+# Juma Dev Theme (Dark & Light) 🐾
 
-Juma Dev Theme is a custom, highly ergonomic warm-sepia dark color theme designed for programming and development, inspired by the coat and colors of my sweet companion, **Juma**!
+**Juma Dev Theme** is a dual-variant (**Dark & Light**) warm-sepia color theme family engineered for **10h+ daily software development sessions**, inspired by the coat and colors of my sweet companion, **Juma**!
 
-The theme was created to optimize visual comfort and eliminate harsh blue light emissions during long 10+ hour coding marathons.
+Both variants are calibrated to eliminate harsh blue light emissions, prevent contrast halation on high-brightness monitors, and provide effortless syntactic separation across all day and night lighting conditions.
 
 ![Juma the Mascot](./assets/Juma.jpeg)
 
 ---
 
-## 📦 Theme Ports & Available Variants
+## 📦 Theme Variants & Architecture
 
-The repository contains pre-built theme definitions organized under the [`themes/`](./themes) and [`palette/`](./palette) directories:
+The repository contains pre-built theme definitions organized under [`themes/`](./themes) and [`palette/`](./palette):
 
-### 1. VS Code Port (`themes/vscode/`)
-* Native VS Code color theme extension package:
-  - `juma-dark.json` (Juma Dark — Main Warm Sepia Workbench & Syntax Theme)
+### 1. VS Code Themes (`themes/vscode/`)
+* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — Warm espresso-sepia background (`#1B1712`) with anti-halation parchment text (`#E2D3BA`), golden-amber keywords, honey-champagne functions, and sage-olive strings.
+* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — Warm oat-parchment background (`#F4ECE0`) with zero white-glare, deep espresso text (`#2E251B`), burnt-amber keywords, terracotta types, and olive-moss strings.
 
-### 2. Canonical Color Specification (`palette/colors.json`)
-* Central single-source-of-truth JSON file defining all core hex codes, UI roles, syntax color tokens, and contrast semantics. Designed for easily porting Juma Dev Theme to other editors and terminals.
-
-### 3. Future Editor Ports (Roadmap)
-* Planned native ports under `themes/`:
-  - `themes/neovim/` (Neovim Lua / Vim script palette)
-  - `themes/jetbrains/` (JetBrains `.icls` scheme)
-  - `themes/terminal/` (Alacritty, Kitty, WezTerm, Windows Terminal)
+### 2. Canonical Color Specification ([`palette/colors.json`](./palette/colors.json))
+* Central single-source-of-truth JSON specification defining both `variants.dark` and `variants.light` across `base`, `text`, `syntax`, and `status` tokens.
 
 ---
 
-## 🎨 Visual Ergonomics & Health Principles
+## 🛠️ Ergonomic Engineering for 10h+ Daily Coding
 
-When spending long hours in front of code, reducing eye strain and halation is paramount. The Juma Dev Theme utilizes a professional-grade ergonomic design based on these core pillars:
+1. **Zero Blue Light & Anti-Halation Contrast (`~12:1` Primary Text)**
+   - **Juma Dark** pairs `#1B1712` with `#E2D3BA` (`12.11:1`), avoiding the harsh `18:1+` contrast of pure white on pitch black that causes halation (letter bleeding/blurring) after hours of reading.
+   - **Juma Light** pairs `#F4ECE0` (warm oat paper, ~83% reflectance) with `#2E251B` (`12.83:1`), eliminating the blinding `100%` white glare (`#FFFFFF`) of traditional light themes in bright rooms.
 
-- **Monochromatic Warmth (Sepia Effect):** By strictly utilizing a spectrum of brown, caramel, amber, and beige, the theme eliminates harsh blue and cool light emissions, mimicking a low-light, physical paper environment.
-- **Ultra-Low Contrast Ratios:** The main background (`#1B1712`) is softened, and the text (`#E7DAC3`) is a highly muted beige. This eliminates "halation" (the blurring effect of bright white text on pitch-black backgrounds), drastically reducing eye fatigue.
-- **Comprehensive Workbench Integration:** The entire editor workbench (sidebar, terminal, scrollbars, activity bar, line highlights, and Git status) shares the exact same low-contrast aesthetic.
-- **Muted Alert Colors:** Error and warning colors use earthy reds (`#C6634A`) and muted ambers (`#DD9B5B`) instead of pure, bright reds and yellows, alerting you without causing a visual shock.
+2. **Instant Syntactic Separation (No Monochrome Confusion)**
+   - Instead of mapping keywords, functions, and constants to nearly identical shades of orange, v2.0.0 separates each grammatical role across a warm, natural earthy spectrum:
+     - **Keywords**: Golden Amber (`#E5A94E` Dark / `#9E5614` Light)
+     - **Functions & Methods**: Honey Champagne (`#E8C27A` Dark) / Caramel Bronze (`#7D4E1D` Light)
+     - **Strings**: Warm Sage-Olive (`#B5BA78` Dark) / Deep Olive-Moss (`#4D6328` Light)
+     - **Types, Classes & Interfaces**: Terracotta Caramel (`#D4844A` Dark) / Deep Sienna (`#8C3B1E` Light)
+     - **Numbers, Booleans & Constants**: Warm Copper (`#DF936B` Dark) / Rust Copper (`#A64429` Light)
+     - **Properties & Keys**: Warm Biscuit (`#C9B28B` Dark) / Dark Hazelnut (`#5C4832` Light)
 
-### Color Palette Reference
+3. **Calibrated Peripheral Readability (Comments & Line Numbers)**
+   - **Comments** sit at an exact `~4.0:1` contrast ratio (`#84745B` Dark / `#826F58` Light) — receding visually behind active code while remaining legible without squinting.
+   - **Line Numbers** sit at `~2.8:1` (`#6B5E4C` Dark / `#9E8B74` Light) with active-line elevation.
 
-| Element             | Hex Code  | Code Context                                                 |
-| :------------------ | :-------: | :----------------------------------------------------------- |
-| **Main Background** | `#1B1712` | General editor and workbench background                      |
-| **Foreground Text** | `#E7DAC3` | Standard text, variables, and identifiers                    |
-| **Keywords**        | `#E3A857` | Warm golden for control structures (`if`, `class`, `return`) |
-| **Functions**       | `#D99A4E` | Light amber for methods and function calls                   |
-| **Strings**         | `#D8C9A3` | Soft cream for string literals                               |
-| **Comments**        | `#7A6C55` | Opaque desaturated brown tone that visually recedes          |
-| **Errors**          | `#C6634A` | Earthy red to avoid visual shock                             |
+4. **Full LSP Semantic Highlighting & Modern Workbench Coverage**
+   - Native `semanticHighlighting: true` and `semanticTokenColors` support for TypeScript, Rust, Go, Python, C++, and Java LSP servers.
+   - Dedicated low-fatigue styling for **Inlay Hints**, **Sticky Scroll**, **Copilot / Ghost Text**, **Rainbow Brackets** (6 distinct warm levels), **Diff Editor**, and **Integrated Terminal ANSI 16 palettes**.
+
+---
+
+## 🎨 Color Palette Reference
+
+| Token Role | Juma Dark | Juma Light | Code Context |
+| :--- | :---: | :---: | :--- |
+| **Main Editor Background** | `#1B1712` | `#F4ECE0` | Main editor canvas |
+| **Sidebar / Panel Background** | `#18140F` | `#EDE3D4` | Explorer, sidebar, and integrated terminal |
+| **Activity / Status Bar** | `#15110D` | `#E5D9C7` | Outer workbench frame |
+| **Primary Foreground** | `#E2D3BA` | `#2E251B` | Standard code, variables, and identifiers |
+| **Parameters / Muted Text** | `#C7B494` | `#544534` | Function parameters and secondary labels |
+| **Keywords & Storage** | `#E5A94E` | `#9E5614` | Control flow (`if`, `return`, `class`, `fn`, `async`) |
+| **Functions & Methods** | `#E8C27A` | `#7D4E1D` | Function declarations and invocations |
+| **Strings** | `#B5BA78` | `#4D6328` | String literals and template strings |
+| **Types & Classes** | `#D4844A` | `#8C3B1E` | Types, structs, classes, interfaces, namespaces |
+| **Numbers & Constants** | `#DF936B` | `#A64429` | Numeric literals, booleans, enums, constants |
+| **Properties & Keys** | `#C9B28B` | `#5C4832` | Object properties, struct fields, JSON keys |
+| **Comments** | `#84745B` | `#826F58` | Code comments and docstrings (`italic`) |
+| **Errors** | `#CC664E` | `#A83825` | Earthy terracotta/brick red (zero visual shock) |
 
 ---
 
 ## 🚀 Installation Guide
 
-### VS Code (Desktop)
+### VS Code / Cursor / Windsurf
 
 1. Clone this repository:
    ```bash
    git clone https://github.com/bentodvictor/juma-theme.git
    cd juma-theme
    ```
-2. Install `vsce` (VS Code Extension Manager) if you haven't already:
+2. Package into a `.vsix` extension (using `@vscode/vsce`):
    ```bash
-   npm install -g @vscode/vsce
+   npx @vscode/vsce package
    ```
-3. Package the extension into a `.vsix` bundle:
-   ```bash
-   npm run package
-   ```
-4. Open VS Code, open the Extensions tab (`Ctrl+Shift+X`), click the `...` menu in the upper-right corner, and select **Install from VSIX...**.
-5. Select the generated `juma-theme-1.0.0.vsix` file.
+3. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-2.0.0.vsix`.
 
-### Configuring in your Editor
+### Automatic Day / Night Switching in `settings.json`
 
-In your VS Code `settings.json`:
-```json
-{
-  "workbench.colorTheme": "Juma Dark"
-}
-```
-
-### 🐾 Perfect Pairing with Neni Mono Font
-
-For the ultimate cozy, distraction-free coding experience, pair **Juma Dev Theme** with the **[Neni Mono Font](https://github.com/bentodvictor/neni-mono)**:
+Pair **Juma Dark** and **Juma Light** with the **[Neni Font](https://github.com/bentodvictor/neni-mono)** for the complete 10h+ ergonomic setup:
 
 ```json
 {
   "workbench.colorTheme": "Juma Dark",
-  "editor.fontFamily": "'Neni Mono', 'NeniMono NF', monospace",
+  "workbench.preferredDarkColorTheme": "Juma Dark",
+  "workbench.preferredLightColorTheme": "Juma Light",
+  "editor.fontFamily": "'Neni', 'Neni NF', monospace",
   "editor.fontSize": 15,
-  "editor.lineHeight": 1.6
+  "editor.fontLigatures": false,
+  "editor.semanticHighlighting.enabled": true
 }
 ```
 
@@ -96,31 +101,21 @@ For the ultimate cozy, distraction-free coding experience, pair **Juma Dev Theme
 
 ## 🌐 Web Specimen & Playground
 
-View the live interactive theme specimen and code playground by opening [`index.html`](./index.html) in any web browser. It features:
-- Interactive live code playground for Python, JavaScript, and Rust.
-- Real-time syntax highlighting rendered in authentic Juma Dark palette colors.
-- Font selector supporting [Neni Mono](https://github.com/bentodvictor/neni-mono), Fira Code, and JetBrains Mono.
-- Real-time font size and line height controls.
-- Click-to-copy color swatch grid for all palette tokens.
+Open [`index.html`](./index.html) in any browser to test both variants live:
+- Instant toggle between **🌙 Juma Dark** and **☀️ Juma Light**.
+- Live syntax-highlighted code playground for **Python**, **TypeScript**, and **Rust**.
+- Font switcher featuring **Neni**, JetBrains Mono, and Fira Code.
+- Dynamic click-to-copy color swatches for every token in both Dark and Light palettes.
 
 ---
 
-## 🔄 Cross-Editor Coexistence & Modularity
+## 📜 License (MIT)
 
-Thanks to the decoupled design, `palette/colors.json` acts as an agnostic specification. You can safely build and install Juma Theme ports alongside other color themes in VS Code, Neovim, or JetBrains without conflicting or polluting user configuration.
-
----
-
-## 📜 Licensing and Terms (MIT)
-
-Juma Dev Theme is strictly distributed under the terms of the **MIT License**.
-
-You have total freedom to use, study, modify, and redistribute this theme for personal or commercial purposes, provided the original copyright notice is preserved (available in full in [LICENSE](LICENSE)).
+Juma Dev Theme is distributed under the **MIT License**. See [LICENSE](./LICENSE) for full details.
 
 ---
 
-## 🤝 Credits and Mentions
+## 🤝 Credits
 
-- **Neni Mono Font:** Special thanks to [Neni Mono](https://github.com/bentodvictor/neni-mono) for establishing the tradition of companion-inspired developer tools.
-- **VS Code Extension API:** For providing robust workbench and syntax theme contribution specs.
-- **Juma:** The best dog and coding assistant in the world, who provided all the moral support and color inspiration for this theme family.
+- **[Neni Font](https://github.com/bentodvictor/neni-mono):** The companion ergonomic developer font engineered for 10h+ coding sessions.
+- **Juma:** The best dog and coding assistant in the world, whose warm coat colors inspired both the Dark and Light palettes. 🐾
