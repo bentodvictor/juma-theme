@@ -1,0 +1,238 @@
+#!/usr/bin/env node
+/**
+ * Juma Theme Validation Suite
+ * Verifies:
+ *  1. Valid JSON across palette, Dark theme, Light theme, and package.json
+ *  2. 100% key parity between Juma Dark and Juma Light (colors, semanticTokenColors, tokenColors)
+ *  3. Palette <-> VS Code theme <-> index.html hex synchronization
+ *  4. WCAG 2.1 AA contrast compliance across editor syntax, comments, UI surfaces, buttons, badges, and terminal ANSI
+ *  5. Anti-halation ceiling on primary text (<= 14:1) so 10h+ sessions stay comfortable
+ *  6. Minimum OKLab perceptual separation across core syntax roles
+ *  7. Distinct list/sidebar interactive states (never invisible inactive selection or colliding hover/selection)
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+
+function readJson(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, relPath), 'utf8'));
+}
+
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  if (!/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(clean)) {
+    throw new Error(`Invalid hex color: ${hex}`);
+  }
+  return {
+    r: parseInt(clean.slice(0, 2), 16),
+    g: parseInt(clean.slice(2, 4), 16),
+    b: parseInt(clean.slice(4, 6), 16),
+    a: clean.length === 8 ? parseInt(clean.slice(6, 8), 16) / 255 : 1,
+  };
+}
+
+function blend(fgHex, bgHex) {
+  const fg = hexToRgb(fgHex);
+  const bg = hexToRgb(bgHex);
+  if (fg.a >= 1) return fg;
+  return {
+    r: Math.round(fg.r * fg.a + bg.r * (1 - fg.a)),
+    g: Math.round(fg.g * fg.a + bg.g * (1 - fg.a)),
+    b: Math.round(fg.b * fg.a + bg.b * (1 - fg.a)),
+    a: 1,
+  };
+}
+
+function relLum({ r, g, b }) {
+  const [rs, gs, bs] = [r, g, b].map(v => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+}
+
+function contrast(fgHex, bgHex, underBgHex) {
+  const resolvedBg = bgHex.length === 9 && underBgHex ? blend(bgHex, underBgHex) : hexToRgb(bgHex);
+  const bgRgbHex = '#' + [resolvedBg.r, resolvedBg.g, resolvedBg.b].map(x => x.toString(16).padStart(2, '0')).join('');
+  const resolvedFg = blend(fgHex, bgRgbHex);
+  const l1 = relLum(resolvedFg);
+  const l2 = relLum(resolvedBg);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function rgbToOklab({ r, g, b }) {
+  const lin = v => {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const lr = lin(r), lg = lin(g), lb = lin(b);
+  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+  const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+  return {
+    L: 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    A: 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    B: 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  };
+}
+
+function okDist(hex1, hex2) {
+  const c1 = rgbToOklab(hexToRgb(hex1));
+  const c2 = rgbToOklab(hexToRgb(hex2));
+  return Math.sqrt((c1.L - c2.L) ** 2 + (c1.A - c2.A) ** 2 + (c1.B - c2.B) ** 2);
+}
+
+const failures = [];
+function assert(cond, msg) {
+  if (!cond) failures.push(msg);
+}
+
+const pkg = readJson('package.json');
+const palette = readJson('palette/colors.json');
+const dark = readJson('themes/vscode/juma-dark.json');
+const light = readJson('themes/vscode/juma-light.json');
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+// 1. Version & icon asset checks
+assert(pkg.version === palette.version, `Version mismatch: package.json (${pkg.version}) vs palette/colors.json (${palette.version})`);
+assert(fs.existsSync(path.join(ROOT, pkg.icon)), `Missing package.json icon file: ${pkg.icon}`);
+for (const entry of pkg.contributes.themes) {
+  assert(fs.existsSync(path.join(ROOT, entry.path)), `Missing contributed theme file: ${entry.path}`);
+}
+
+// 2. Dark & Light structural parity
+const darkColorKeys = Object.keys(dark.colors).sort();
+const lightColorKeys = Object.keys(light.colors).sort();
+const onlyInDark = darkColorKeys.filter(k => !lightColorKeys.includes(k));
+const onlyInLight = lightColorKeys.filter(k => !darkColorKeys.includes(k));
+assert(onlyInDark.length === 0, `Workbench color keys only in dark: ${onlyInDark.join(', ')}`);
+assert(onlyInLight.length === 0, `Workbench color keys only in light: ${onlyInLight.join(', ')}`);
+
+const darkSemKeys = Object.keys(dark.semanticTokenColors).sort();
+const lightSemKeys = Object.keys(light.semanticTokenColors).sort();
+assert(
+  JSON.stringify(darkSemKeys) === JSON.stringify(lightSemKeys),
+  `semanticTokenColors key mismatch between dark and light`
+);
+assert(
+  dark.tokenColors.length === light.tokenColors.length,
+  `tokenColors rule count mismatch: dark=${dark.tokenColors.length}, light=${light.tokenColors.length}`
+);
+
+// 3. Per-variant contrast, separation, state distinctness, and palette sync
+const variants = [
+  ['dark', palette.variants.dark, dark],
+  ['light', palette.variants.light, light],
+];
+
+for (const [name, p, theme] of variants) {
+  const c = theme.colors;
+  const bg = p.base.editor_bg.hex;
+
+  // Validate every hex in theme.colors
+  for (const [key, val] of Object.entries(c)) {
+    try { hexToRgb(val); } catch (e) { failures.push(`[${name}] ${key}: ${e.message}`); }
+  }
+
+  // Palette <-> theme sync
+  assert(c['editor.background'].toUpperCase() === bg.toUpperCase(), `[${name}] editor.background out of sync with palette`);
+  assert(c['editor.foreground'].toUpperCase() === p.text.main.hex.toUpperCase(), `[${name}] editor.foreground out of sync with palette`);
+  assert(c['sideBar.background'].toUpperCase() === p.base.sidebar_bg.hex.toUpperCase(), `[${name}] sideBar.background out of sync with palette`);
+  assert(c['activityBar.background'].toUpperCase() === p.base.activitybar_bg.hex.toUpperCase(), `[${name}] activityBar.background out of sync with palette`);
+
+  // Palette <-> index.html sync
+  for (const hex of [
+    bg,
+    p.text.main.hex,
+    p.syntax.keywords.hex,
+    p.syntax.functions.hex,
+    p.syntax.strings.hex,
+    p.syntax.types.hex,
+    p.syntax.constants.hex,
+    p.syntax.comments.hex,
+    p.status.error.hex,
+  ]) {
+    assert(html.toUpperCase().includes(hex.toUpperCase()), `[${name}] index.html missing palette hex ${hex}`);
+  }
+
+  // Anti-halation primary text window (10.5:1 - 14.0:1)
+  const mainCR = contrast(p.text.main.hex, bg);
+  assert(mainCR >= 10.5 && mainCR <= 14.0, `[${name}] Primary text contrast ${mainCR.toFixed(2)}:1 outside anti-halation band [10.5, 14.0]`);
+
+  // All syntax tokens & comments >= 4.5:1 WCAG AA
+  for (const [tok, obj] of Object.entries(p.syntax)) {
+    const cr = contrast(obj.hex, bg);
+    assert(cr >= 4.5, `[${name}] syntax.${tok} (${obj.hex}) contrast ${cr.toFixed(2)}:1 < 4.5:1`);
+  }
+
+  // Line numbers >= 3.0:1 peripheral readability
+  const lnCR = contrast(p.text.disabled.hex, bg);
+  assert(lnCR >= 3.0, `[${name}] text.disabled (${p.text.disabled.hex}) contrast ${lnCR.toFixed(2)}:1 < 3.0:1`);
+
+  // Status tokens >= 4.5:1
+  for (const [st, obj] of Object.entries(p.status)) {
+    const cr = contrast(obj.hex, bg);
+    assert(cr >= 4.5, `[${name}] status.${st} (${obj.hex}) contrast ${cr.toFixed(2)}:1 < 4.5:1`);
+  }
+
+  // Core syntax perceptual separation (OKLab >= 0.085)
+  const core = ['keywords', 'functions', 'strings', 'types', 'constants', 'comments'];
+  for (let i = 0; i < core.length; i++) {
+    for (let j = i + 1; j < core.length; j++) {
+      const k1 = core[i], k2 = core[j];
+      const d = okDist(p.syntax[k1].hex, p.syntax[k2].hex);
+      assert(d >= 0.085, `[${name}] Core syntax pair ${k1}<->${k2} too close in OKLab (d=${d.toFixed(4)} < 0.085)`);
+    }
+  }
+
+  // Workbench contrast checks (>= 4.5:1)
+  const uiChecks = [
+    ['button', c['button.foreground'], c['button.background'], bg],
+    ['badge', c['badge.foreground'], c['badge.background'], bg],
+    ['activityBarBadge', c['activityBarBadge.foreground'], c['activityBarBadge.background'], bg],
+    ['statusBar.debugging', c['statusBar.debuggingForeground'], c['statusBar.debuggingBackground'], bg],
+    ['statusBar.text', c['statusBar.foreground'], c['statusBar.background'], bg],
+    ['tab.active', c['tab.activeForeground'], c['tab.activeBackground'], bg],
+    ['tab.inactive', c['tab.inactiveForeground'], c['tab.inactiveBackground'], bg],
+    ['list.activeSelection', c['list.activeSelectionForeground'], c['list.activeSelectionBackground'], c['sideBar.background']],
+    ['list.inactiveSelection', c['sideBar.foreground'], c['list.inactiveSelectionBackground'], c['sideBar.background']],
+    ['editorInlayHint', c['editorInlayHint.foreground'], c['editorInlayHint.background'], bg],
+    ['editor.selection', c['editor.foreground'], c['editor.selectionBackground'], bg],
+    ['terminal.ansiBlue', c['terminal.ansiBlue'], c['terminal.background'], bg],
+    ['terminal.ansiMagenta', c['terminal.ansiMagenta'], c['terminal.background'], bg],
+    ['terminal.ansiCyan', c['terminal.ansiCyan'], c['terminal.background'], bg],
+  ];
+  for (const [label, fg, surface, under] of uiChecks) {
+    const cr = contrast(fg, surface, under);
+    assert(cr >= 4.5, `[${name}] UI ${label} (${fg} on ${surface}) contrast ${cr.toFixed(2)}:1 < 4.5:1`);
+  }
+
+  // Interactive sidebar states MUST be visually distinct
+  assert(
+    c['list.inactiveSelectionBackground'].toUpperCase() !== c['sideBar.background'].toUpperCase(),
+    `[${name}] list.inactiveSelectionBackground equals sideBar.background (invisible!)`
+  );
+  assert(
+    c['list.activeSelectionBackground'].toUpperCase() !== c['list.hoverBackground'].toUpperCase(),
+    `[${name}] list.activeSelectionBackground equals list.hoverBackground`
+  );
+  assert(
+    c['editor.selectionHighlightBackground'].toUpperCase() !== c['editor.findMatchHighlightBackground'].toUpperCase(),
+    `[${name}] selectionHighlightBackground equals findMatchHighlightBackground`
+  );
+}
+
+if (failures.length > 0) {
+  console.error(`\n❌ Juma Theme validation failed (${failures.length} issue${failures.length === 1 ? '' : 's'}):`);
+  for (const f of failures) console.error(`  - ${f}`);
+  process.exit(1);
+}
+
+console.log('✅ Juma Theme validation passed!');
+console.log(`   - Version: ${pkg.version}`);
+console.log(`   - Workbench UI keys (Dark & Light parity): ${darkColorKeys.length}`);
+console.log(`   - Semantic token rules (Dark & Light parity): ${darkSemKeys.length}`);
+console.log(`   - TextMate tokenColor rules (Dark & Light parity): ${dark.tokenColors.length}`);
+console.log('   - WCAG AA contrast, anti-halation ceiling, OKLab separation, and UI state distinctness: ALL PASS');

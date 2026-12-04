@@ -4,4 +4,6 @@
 *.vsix
 node_modules/**
 palette/**
+scripts/**
+index.html
 .github/**

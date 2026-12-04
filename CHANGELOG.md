@@ -5,6 +5,26 @@ All notable changes to the **Juma Theme** project will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- **Automated Ergonomics & Parity Validator (`scripts/validate.js` / `npm test`)**: Validates JSON integrity, 100% Dark/Light key parity, WCAG 2.1 AA contrast (`>= 4.5:1`), anti-halation primary text ceiling (`<= 14:1`), minimum OKLab perceptual separation across core syntax roles, and distinct interactive UI states.
+- **Juma Twilight Sky Accent (`#84A9C7` Dark / `#2B5E86` Light)**: Sampled directly from the golden-hour sky behind Juma in `assets/Juma.jpeg` and desaturated to eliminate blue-light glare, applied to **Types, Classes, Interfaces, Info diagnostics, Links, and Terminal ANSI Blue** for effortless warm/cool syntactic scanning during 10h+ sessions.
+- **Complete Modern VS Code Workbench Coverage**: Added dedicated Dark & Light styling for Command Palette (`quickInput.*`), Command Center (`commandCenter.*`), Context Menus (`menu.*`), Find/Replace widgets (`editorWidget.*`), Overview Ruler, Git Merge Conflicts (`merge.*`), Settings UI (`settings.*`, `checkbox.*`), Debugging (`debugToolBar.*`, `debugIcon.*`), Test Explorer (`testing.*`), AI Chat & Inline Chat (`chat.*`, `inlineChat.*`), Markdown/Hover docs (`textLink.*`, `textCodeBlock.*`, `textBlockQuote.*`), Keybinding labels, and Terminal Shell Integration decorations.
+- **Expanded Multi-Language Syntax & LSP Scopes**: Added string escape sequences (`constant.character.escape`), template literal interpolation punctuation & embedded foreground resets (`meta.template.expression` / `meta.embedded`), italicized `self`/`this` (`variable.language`, `selfKeyword`) and function parameters, primitive type separation, JSON/YAML keys, CSS selectors/units, Markdown quotes/fenced code/lists, and `*.deprecated` strikethrough.
+- **Upgraded Web Specimen (`index.html`)**: Added C# (.NET) specimen tab, Integrated Terminal ANSI preview, WCAG contrast & `Juma.jpeg` origin metadata on every swatch, and copy-to-clipboard toast feedback with `file://` fallback.
+
+### Changed
+- **Doubled Core Syntax Perceptual Separation (OKLab)**: Eliminated orange/brown token clustering in both Dark (`min OKLab d >= 0.107`) and Light (`min OKLab d >= 0.088`) while keeping Juma's golden-amber fur, honey highlights, and warm sepia/oat canvases front and center.
+- **WCAG AA Compliance Across All Syntax & UI Surfaces**: Raised Comments (`4.52:1` Dark / `4.70:1` Light), Line Numbers (`~3.15:1`), Status Bar, Inactive Tabs, and Inlay Hints in both variants so nothing requires squinting.
+- **Integrated Terminal ANSI 16 Overhaul**: Replaced muddy brown ANSI Blue/Magenta with distinct twilight sky blue, dusty rose magenta, and eucalyptus cyan; fixed Light ANSI White/BrightWhite for colored CLI badges and raised Dark BrightBlack readability.
+
+### Fixed
+- **Invisible Inactive Sidebar Selection**: Fixed `list.inactiveSelectionBackground` matching `sideBar.background` in both Dark and Light; separated `list.hoverBackground`, `list.inactiveSelectionBackground`, `list.activeSelectionBackground`, and `sideBarSectionHeader.background`.
+- **Search vs Selection Highlight Collision**: Separated `editor.selectionHighlightBackground`, `editor.inactiveSelectionBackground`, `editor.findMatchBackground`, and `editor.findMatchHighlightBackground` (twilight sky halo for non-active search matches).
+- **Over-Broad HTML/JSX `meta.tag` Scope**: Replaced `meta.tag` with targeted `entity.name.tag` and `punctuation.definition.tag` rules so angle brackets and tag names are properly styled.
+- **Leaner VSIX Packaging**: Updated `.vscodeignore` to exclude `scripts/**` and `index.html`.
+
 ## [2.0.0] - 2026-11-22
 
 ### Added

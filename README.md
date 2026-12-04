@@ -1,8 +1,8 @@
-# Juma Dev Theme (Dark & Light) 🐾
+# Juma Theme (Dark & Light) 🐾
 
-**Juma Dev Theme** is a dual-variant (**Dark & Light**) warm-sepia color theme family engineered for **10h+ daily software development sessions**, inspired by the coat and colors of my sweet companion, **Juma**!
+**Juma Theme** is a dual-variant (**Dark & Light**) warm-sepia color theme family engineered for **10h+ daily software development sessions**, sampled directly from the colors of my companion, **Juma** ([`assets/Juma.jpeg`](./assets/Juma.jpeg)).
 
-Both variants are calibrated to eliminate harsh blue light emissions, prevent contrast halation on high-brightness monitors, and provide effortless syntactic separation across all day and night lighting conditions.
+Both variants keep Juma's signature warm golden-amber coat and cozy espresso/parchment surfaces front and center while pairing them with muted natural accents from her photo (twilight sky blue, sunlit countryside olive, and auburn-copper ear) for effortless, low-fatigue syntax scanning all day and night.
 
 ![Juma the Mascot](./assets/Juma.jpeg)
 
@@ -10,59 +10,63 @@ Both variants are calibrated to eliminate harsh blue light emissions, prevent co
 
 ## 📦 Theme Variants & Architecture
 
-The repository contains pre-built theme definitions organized under [`themes/`](./themes) and [`palette/`](./palette):
-
 ### 1. VS Code Themes (`themes/vscode/`)
-* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — Warm espresso-sepia background (`#1B1712`) with anti-halation parchment text (`#E2D3BA`), golden-amber keywords, honey-champagne functions, and sage-olive strings.
-* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — Warm oat-parchment background (`#F4ECE0`) with zero white-glare, deep espresso text (`#2E251B`), burnt-amber keywords, terracotta types, and olive-moss strings.
+* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — Warm espresso-sepia canvas (`#1B1712`) with anti-halation cream text (`#E3D5BE`), Juma golden-amber keywords (`#E59A3D`), honey-champagne functions (`#EED38F`), twilight sky types (`#84A9C7`), sage-olive strings (`#A0BC75`), and auburn-copper constants (`#D47B6A`).
+* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — Warm oat-parchment canvas (`#F4ECE0`, zero `#FFFFFF` glare) with deep espresso ink (`#2E251B`), burnt Juma amber keywords (`#A8530F`), toasted bronze functions (`#684B14`), twilight sky types (`#2B5E86`), olive-moss strings (`#406425`), and auburn russet constants (`#A13A44`).
 
 ### 2. Canonical Color Specification ([`palette/colors.json`](./palette/colors.json))
-* Central single-source-of-truth JSON specification defining both `variants.dark` and `variants.light` across `base`, `text`, `syntax`, and `status` tokens.
+* Single source of truth defining `variants.dark` and `variants.light` across `base`, `text`, `syntax`, `status`, and `ansi` tokens.
+
+### 3. Automated Ergonomics & Parity Validator ([`scripts/validate.js`](./scripts/validate.js))
+* Run `npm test` (or `npm run validate`) to verify JSON validity, 100% Dark/Light key parity, WCAG 2.1 AA contrast (`>= 4.5:1`), anti-halation primary text ceiling (`<= 14:1`), OKLab perceptual separation between core syntax roles, and UI state distinctness.
 
 ---
 
 ## 🛠️ Ergonomic Engineering for 10h+ Daily Coding
 
-1. **Zero Blue Light & Anti-Halation Contrast (`~12:1` Primary Text)**
-   - **Juma Dark** pairs `#1B1712` with `#E2D3BA` (`12.11:1`), avoiding the harsh `18:1+` contrast of pure white on pitch black that causes halation (letter bleeding/blurring) after hours of reading.
-   - **Juma Light** pairs `#F4ECE0` (warm oat paper, ~83% reflectance) with `#2E251B` (`12.83:1`), eliminating the blinding `100%` white glare (`#FFFFFF`) of traditional light themes in bright rooms.
+1. **Anti-Halation Contrast Band (`~12.3:1` – `12.8:1` Primary Text)**
+   - **Juma Dark** pairs `#1B1712` with `#E3D5BE` (`12.33:1`), eliminating the harsh `18:1+` halation bloom of pure white on pitch black during late-night coding.
+   - **Juma Light** pairs warm oat paper `#F4ECE0` with `#2E251B` (`12.83:1`), eliminating the blinding glare of `#FFFFFF` backgrounds in bright daylight.
+   - Over 90% of screen pixels remain warm espresso or warm parchment — keeping overall blue-light output low.
 
-2. **Instant Syntactic Separation (No Monochrome Confusion)**
-   - Instead of mapping keywords, functions, and constants to nearly identical shades of orange, v2.0.0 separates each grammatical role across a warm, natural earthy spectrum:
-     - **Keywords**: Golden Amber (`#E5A94E` Dark / `#9E5614` Light)
-     - **Functions & Methods**: Honey Champagne (`#E8C27A` Dark) / Caramel Bronze (`#7D4E1D` Light)
-     - **Strings**: Warm Sage-Olive (`#B5BA78` Dark) / Deep Olive-Moss (`#4D6328` Light)
-     - **Types, Classes & Interfaces**: Terracotta Caramel (`#D4844A` Dark) / Deep Sienna (`#8C3B1E` Light)
-     - **Numbers, Booleans & Constants**: Warm Copper (`#DF936B` Dark) / Rust Copper (`#A64429` Light)
-     - **Properties & Keys**: Warm Biscuit (`#C9B28B` Dark) / Dark Hazelnut (`#5C4832` Light)
+2. **Perceptually Separated Syntax Grounded in `Juma.jpeg` (Zero Monochrome Fatigue)**
+   - Every core syntax token is tuned in OKLab so adjacent grammatical roles are effortlessly distinct without loud neon colors:
+     - **Keywords**: Juma Sunlit Golden-Amber Fur (`#E59A3D` Dark / `#A8530F` Light)
+     - **Functions & Methods**: Juma Honey-Champagne Highlight (`#EED38F` Dark / `#684B14` Light)
+     - **Types, Classes & Interfaces**: Muted Twilight Sky from `Juma.jpeg` (`#84A9C7` Dark / `#2B5E86` Light)
+     - **Strings**: Sunlit Countryside Sage-Olive (`#A0BC75` Dark / `#406425` Light)
+     - **Numbers, Booleans & Constants**: Juma Auburn-Copper Ear (`#D47B6A` Dark / `#A13A44` Light)
+     - **HTML / JSX Tags & `self`/`this`**: Juma Chestnut Coat (`#C98258` Dark / `#8E4424` Light)
 
-3. **Calibrated Peripheral Readability (Comments & Line Numbers)**
-   - **Comments** sit at an exact `~4.0:1` contrast ratio (`#84745B` Dark / `#826F58` Light) — receding visually behind active code while remaining legible without squinting.
-   - **Line Numbers** sit at `~2.8:1` (`#6B5E4C` Dark / `#9E8B74` Light) with active-line elevation.
+3. **WCAG AA Legibility Everywhere (Including Comments, Status Bar & Terminal)**
+   - **Comments** sit cleanly at WCAG AA (`4.52:1` Dark `#8E7E66` / `4.70:1` Light `#786650`, italic) — receding gently without forcing you to squint at docblocks.
+   - **Line Numbers** sit at `~3.15:1` (`#726552` Dark / `#95826B` Light) with active-line amber highlight.
+   - **Integrated Terminal ANSI 16** features genuine twilight-sky blue, dusty-rose magenta, and eucalyptus cyan so `git`, test runners (`vitest`, `jest`, `pytest`, `dotnet test`), and shells stay crystal clear.
 
-4. **Full LSP Semantic Highlighting & Modern Workbench Coverage**
-   - Native `semanticHighlighting: true` and `semanticTokenColors` support for TypeScript, Rust, Go, Python, C++, and Java LSP servers.
-   - Dedicated low-fatigue styling for **Inlay Hints**, **Sticky Scroll**, **Copilot / Ghost Text**, **Rainbow Brackets** (6 distinct warm levels), **Diff Editor**, and **Integrated Terminal ANSI 16 palettes**.
+4. **Complete Modern VS Code Workbench & Multi-Language Coverage**
+   - Full LSP `semanticTokenColors` + TextMate scopes for **TypeScript/React, C#/.NET, Python, Rust, Go, JSON, CSS, HTML, YAML, and Markdown** (including string escapes, template interpolation resets, `self`/`this`, italic parameters, and deprecated strikethrough).
+   - Full coverage for **Command Palette (`quickInput`), Command Center, Context Menus, Find/Replace, Diff & Git Merge Conflicts, Debugging, Test Explorer, Settings UI, AI Chat / Inline Chat, Inlay Hints, Sticky Scroll, Ghost Text, and 6-level Rainbow Brackets**.
 
 ---
 
 ## 🎨 Color Palette Reference
 
-| Token Role | Juma Dark | Juma Light | Code Context |
-| :--- | :---: | :---: | :--- |
-| **Main Editor Background** | `#1B1712` | `#F4ECE0` | Main editor canvas |
-| **Sidebar / Panel Background** | `#18140F` | `#EDE3D4` | Explorer, sidebar, and integrated terminal |
-| **Activity / Status Bar** | `#15110D` | `#E5D9C7` | Outer workbench frame |
-| **Primary Foreground** | `#E2D3BA` | `#2E251B` | Standard code, variables, and identifiers |
-| **Parameters / Muted Text** | `#C7B494` | `#544534` | Function parameters and secondary labels |
-| **Keywords & Storage** | `#E5A94E` | `#9E5614` | Control flow (`if`, `return`, `class`, `fn`, `async`) |
-| **Functions & Methods** | `#E8C27A` | `#7D4E1D` | Function declarations and invocations |
-| **Strings** | `#B5BA78` | `#4D6328` | String literals and template strings |
-| **Types & Classes** | `#D4844A` | `#8C3B1E` | Types, structs, classes, interfaces, namespaces |
-| **Numbers & Constants** | `#DF936B` | `#A64429` | Numeric literals, booleans, enums, constants |
-| **Properties & Keys** | `#C9B28B` | `#5C4832` | Object properties, struct fields, JSON keys |
-| **Comments** | `#84745B` | `#826F58` | Code comments and docstrings (`italic`) |
-| **Errors** | `#CC664E` | `#A83825` | Earthy terracotta/brick red (zero visual shock) |
+| Token Role | Inspiration in `Juma.jpeg` | Juma Dark | Juma Light |
+| :--- | :--- | :---: | :---: |
+| **Main Editor Background** | Car interior espresso / Sunlit oat horizon | `#1B1712` | `#F4ECE0` |
+| **Sidebar & Terminal** | Deep espresso / Warm sand | `#17130F` | `#ECE2D3` |
+| **Activity & Status Bar** | Outer dark / parchment frame | `#14100C` | `#E3D7C5` |
+| **Primary Foreground** | Sunlit cream fluff / Deep espresso ink | `#E3D5BE` | `#2E251B` |
+| **Parameters (Italic)** | Warm secondary parchment / sepia | `#C2B094` | `#524333` |
+| **Keywords & Control** | Juma golden-amber fur | `#E59A3D` | `#A8530F` |
+| **Functions & Methods** | Juma honey-champagne highlight | `#EED38F` | `#684B14` |
+| **Types & Classes** | Twilight sky behind Juma | `#84A9C7` | `#2B5E86` |
+| **Strings** | Countryside meadow sage-olive | `#A0BC75` | `#406425` |
+| **Numbers & Constants** | Juma auburn-copper ear | `#D47B6A` | `#A13A44` |
+| **HTML / JSX Tags** | Juma warm chestnut coat | `#C98258` | `#8E4424` |
+| **Properties & JSON Keys** | Warm sunlit biscuit / hazelnut | `#CEB692` | `#594530` |
+| **Comments (Italic)** | Warm sepia umber (WCAG AA) | `#8E7E66` | `#786650` |
+| **Errors** | Earthy terracotta / brick red | `#D66552` | `#AD3426` |
 
 ---
 
@@ -75,11 +79,15 @@ The repository contains pre-built theme definitions organized under [`themes/`](
    git clone https://github.com/bentodvictor/juma-theme.git
    cd juma-theme
    ```
-2. Package into a `.vsix` extension (using `@vscode/vsce`):
+2. Validate palette contrast & Dark/Light parity:
+   ```bash
+   npm test
+   ```
+3. Package into a `.vsix` extension (using `@vscode/vsce`):
    ```bash
    npx @vscode/vsce package
    ```
-3. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-2.0.0.vsix`.
+4. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-2.1.0.vsix`.
 
 ### Automatic Day / Night Switching in `settings.json`
 
@@ -87,7 +95,7 @@ Pair **Juma Dark** and **Juma Light** with the **[Neni Font](https://github.com/
 
 ```json
 {
-  "workbench.colorTheme": "Juma Dark",
+  "window.autoDetectColorScheme": true,
   "workbench.preferredDarkColorTheme": "Juma Dark",
   "workbench.preferredLightColorTheme": "Juma Light",
   "editor.fontFamily": "'Neni', 'Neni NF', monospace",
@@ -103,19 +111,18 @@ Pair **Juma Dark** and **Juma Light** with the **[Neni Font](https://github.com/
 
 Open [`index.html`](./index.html) in any browser to test both variants live:
 - Instant toggle between **🌙 Juma Dark** and **☀️ Juma Light**.
-- Live syntax-highlighted code playground for **Python**, **TypeScript**, and **Rust**.
-- Font switcher featuring **Neni**, JetBrains Mono, and Fira Code.
-- Dynamic click-to-copy color swatches for every token in both Dark and Light palettes.
+- Live syntax-highlighted playground for **TypeScript**, **C#**, **Python**, and **Rust**.
+- Integrated Terminal ANSI preview and click-to-copy swatches with WCAG contrast ratios and `Juma.jpeg` color origins.
 
 ---
 
 ## 📜 License (MIT)
 
-Juma Dev Theme is distributed under the **MIT License**. See [LICENSE](./LICENSE) for full details.
+Juma Theme is distributed under the **MIT License**. See [LICENSE](./LICENSE) for full details.
 
 ---
 
 ## 🤝 Credits
 
 - **[Neni Font](https://github.com/bentodvictor/neni-mono):** The companion ergonomic developer font engineered for 10h+ coding sessions.
-- **Juma:** The best dog and coding assistant in the world, whose warm coat colors inspired both the Dark and Light palettes. 🐾
+- **Juma:** The best dog and coding companion in the world, whose warm coat, sunlit meadow, and twilight sky colors inspired both the Dark and Light palettes. 🐾

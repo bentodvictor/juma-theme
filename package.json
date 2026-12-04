@@ -1,8 +1,8 @@
 {
   "name": "juma-theme",
   "displayName": "Juma Theme",
-  "description": "An ergonomic, warm-sepia Dark & Light theme family engineered for 10h+ daily coding sessions, inspired by Juma the dog.",
-  "version": "2.0.0",
+  "description": "An ergonomic, warm-sepia Dark & Light theme family inspired by Juma the dog, calibrated with WCAG AA contrast and perceptual token separation for 10h+ daily coding sessions.",
+  "version": "2.1.0",
   "publisher": "bentodvictor",
   "author": {
     "name": "Victor D Bento",
@@ -17,9 +17,12 @@
     "light-theme",
     "juma",
     "sepia",
+    "warm",
     "ergonomic",
     "low-contrast",
     "eye-care",
+    "wcag",
+    "semantic-highlighting",
     "vscode"
   ],
   "engines": {
@@ -55,7 +58,9 @@
     ]
   },
   "scripts": {
-    "package": "vsce package",
-    "publish": "vsce publish"
+    "validate": "node scripts/validate.js",
+    "test": "node scripts/validate.js",
+    "package": "npm run validate && vsce package",
+    "publish": "npm run validate && vsce publish"
   }
 }
