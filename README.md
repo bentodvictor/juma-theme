@@ -1,72 +1,65 @@
 # Juma Theme (Dark & Light) 🐾
 
-**Juma Theme** is a dual-variant (**Dark & Light**) warm-sepia color theme family engineered for **10h+ daily software development sessions**, sampled directly from the colors of my companion, **Juma** ([`assets/Juma.jpeg`](./assets/Juma.jpeg)).
+**Juma Theme** is a soft, pastel, dual-variant (**Dark & Light**) warm-sepia color theme family engineered for **10h+ daily software development sessions**, inspired by **Juma's** real coat and colors ([`assets/Juma.jpeg`](./assets/Juma.jpeg)).
 
-Both variants keep Juma's signature warm golden-amber coat and cozy espresso/parchment surfaces front and center while pairing them with muted natural accents from her photo (twilight sky blue, sunlit countryside olive, and auburn-copper ear) for effortless, low-fatigue syntax scanning all day and night.
+Both variants pair Juma's *caramelo* golden-cinnamon fur, sunlit honey-vanilla ear feathering, milky-cream chest blaze, dusty mauve-rose nose, espresso eyes, and clover sage in **gentle pastel tones** — eliminating harsh contrast, neon saturation, and blue-light glare.
 
 ![Juma the Mascot](./assets/Juma.jpeg)
+
+> **Optional Wallpaper:** [`assets/neni-juma-bg.jpeg`](./assets/neni-juma-bg.jpeg) is kept in the repository if you'd like to configure a custom background manually in your editor.
 
 ---
 
 ## 📦 Theme Variants & Architecture
 
 ### 1. VS Code Themes (`themes/vscode/`)
-* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — Warm espresso-sepia canvas (`#1B1712`) with anti-halation cream text (`#E3D5BE`), Juma golden-amber keywords (`#E59A3D`), honey-champagne functions (`#EED38F`), twilight sky types (`#84A9C7`), sage-olive strings (`#A0BC75`), and auburn-copper constants (`#D47B6A`).
-* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — Warm oat-parchment canvas (`#F4ECE0`, zero `#FFFFFF` glare) with deep espresso ink (`#2E251B`), burnt Juma amber keywords (`#A8530F`), toasted bronze functions (`#684B14`), twilight sky types (`#2B5E86`), olive-moss strings (`#406425`), and auburn russet constants (`#A13A44`).
+* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — Soft warm cocoa-sepia canvas (`#211B16`) with anti-halation cream text (`#E8DDD0`), pastel *caramelo* keywords (`#E8AC6B`), honey-vanilla functions (`#F0D9A3`), fox-terracotta types (`#DC8576`), clover-sage strings (`#B0C98E`), and dusty mauve-rose constants (`#D498C0`).
+* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — Soft oat-cream canvas (`#F7F0E4`, zero `#FFFFFF` glare) with deep espresso-eye ink (`#362A1F`), muted toasted *caramelo* keywords (`#A35A14`), warm honey-ochre functions (`#6E5214`), chestnut-terracotta types (`#8F3B36`), clover-sage strings (`#416B35`), and cocoa-mauve constants (`#7B4270`).
 
-### 2. Canonical Color Specification ([`palette/colors.json`](./palette/colors.json))
-* Single source of truth defining `variants.dark` and `variants.light` across `base`, `text`, `syntax`, `status`, and `ansi` tokens.
-
-### 3. Automated Ergonomics & Parity Validator ([`scripts/validate.js`](./scripts/validate.js))
-* Run `npm test` (or `npm run validate`) to verify JSON validity, 100% Dark/Light key parity, WCAG 2.1 AA contrast (`>= 4.5:1`), anti-halation primary text ceiling (`<= 14:1`), OKLab perceptual separation between core syntax roles, and UI state distinctness.
+### 2. Canonical Color Specification ([`palette/colors.json`](./palette/colors.json)) & Validator ([`scripts/validate.js`](./scripts/validate.js))
+* Single source of truth defining `variants.dark` and `variants.light` across `base`, `text`, `syntax`, `status`, and `ansi`.
+* Run `npm test` to verify JSON validity, 100% Dark/Light key parity, WCAG 2.1 AA contrast (`>= 4.5:1`), anti-halation primary text ceiling (`<= 14:1`), pastel chroma ceiling (`<= 0.13`), OKLab core syntax separation (`>= 0.085`), and UI state distinctness.
 
 ---
 
 ## 🛠️ Ergonomic Engineering for 10h+ Daily Coding
 
-1. **Anti-Halation Contrast Band (`~12.3:1` – `12.8:1` Primary Text)**
-   - **Juma Dark** pairs `#1B1712` with `#E3D5BE` (`12.33:1`), eliminating the harsh `18:1+` halation bloom of pure white on pitch black during late-night coding.
-   - **Juma Light** pairs warm oat paper `#F4ECE0` with `#2E251B` (`12.83:1`), eliminating the blinding glare of `#FFFFFF` backgrounds in bright daylight.
-   - Over 90% of screen pixels remain warm espresso or warm parchment — keeping overall blue-light output low.
+1. **Anti-Halation Contrast Band (`12.72:1` Dark / `12.30:1` Light)**
+   - **Juma Dark** pairs `#211B16` with `#E8DDD0` (`12.72:1`), avoiding harsh `18:1+` halation bloom during late-night coding.
+   - **Juma Light** pairs warm oat-cream `#F7F0E4` with `#362A1F` (`12.30:1`), eliminating `#FFFFFF` glare in bright rooms.
 
-2. **Perceptually Separated Syntax Grounded in `Juma.jpeg` (Zero Monochrome Fatigue)**
-   - Every core syntax token is tuned in OKLab so adjacent grammatical roles are effortlessly distinct without loud neon colors:
-     - **Keywords**: Juma Sunlit Golden-Amber Fur (`#E59A3D` Dark / `#A8530F` Light)
-     - **Functions & Methods**: Juma Honey-Champagne Highlight (`#EED38F` Dark / `#684B14` Light)
-     - **Types, Classes & Interfaces**: Muted Twilight Sky from `Juma.jpeg` (`#84A9C7` Dark / `#2B5E86` Light)
-     - **Strings**: Sunlit Countryside Sage-Olive (`#A0BC75` Dark / `#406425` Light)
-     - **Numbers, Booleans & Constants**: Juma Auburn-Copper Ear (`#D47B6A` Dark / `#A13A44` Light)
-     - **HTML / JSX Tags & `self`/`this`**: Juma Chestnut Coat (`#C98258` Dark / `#8E4424` Light)
+2. **Soft Pastel True-to-Juma Perceptual Separation (OKLab)**
+   - **Keywords**: Pastel *Caramelo* Fur (`#E8AC6B` Dark / `#A35A14` Light)
+   - **Functions & Methods**: Pastel Honey-Vanilla Ear Feathering (`#F0D9A3` Dark / `#6E5214` Light)
+   - **Types, Classes & Interfaces**: Pastel Fox-Terracotta / Chestnut Ear (`#DC8576` Dark / `#8F3B36` Light)
+   - **Strings**: Pastel Clover Meadow Sage (`#B0C98E` Dark / `#416B35` Light)
+   - **Numbers, Booleans & Constants**: Pastel Dusty Mauve-Rose Nose (`#D498C0` Dark / `#7B4270` Light)
+   - **HTML / JSX Tags & `self`/`this`**: Pastel Warm Cinnamon (`#D6946F` Dark / `#8E4E30` Light)
 
-3. **WCAG AA Legibility Everywhere (Including Comments, Status Bar & Terminal)**
-   - **Comments** sit cleanly at WCAG AA (`4.52:1` Dark `#8E7E66` / `4.70:1` Light `#786650`, italic) — receding gently without forcing you to squint at docblocks.
-   - **Line Numbers** sit at `~3.15:1` (`#726552` Dark / `#95826B` Light) with active-line amber highlight.
-   - **Integrated Terminal ANSI 16** features genuine twilight-sky blue, dusty-rose magenta, and eucalyptus cyan so `git`, test runners (`vitest`, `jest`, `pytest`, `dotnet test`), and shells stay crystal clear.
-
-4. **Complete Modern VS Code Workbench & Multi-Language Coverage**
-   - Full LSP `semanticTokenColors` + TextMate scopes for **TypeScript/React, C#/.NET, Python, Rust, Go, JSON, CSS, HTML, YAML, and Markdown** (including string escapes, template interpolation resets, `self`/`this`, italic parameters, and deprecated strikethrough).
-   - Full coverage for **Command Palette (`quickInput`), Command Center, Context Menus, Find/Replace, Diff & Git Merge Conflicts, Debugging, Test Explorer, Settings UI, AI Chat / Inline Chat, Inlay Hints, Sticky Scroll, Ghost Text, and 6-level Rainbow Brackets**.
+3. **WCAG AA Legibility Everywhere**
+   - **Comments** (`#9A8B7A` Dark `5.15:1` / `#7B6B5A` Light `4.53:1`, italic) and **Line Numbers** (`~3.12–3.39:1`) stay effortless to scan without visual clutter.
+   - **Integrated Terminal ANSI 16** maps soft pastel tones to clear CLI colors.
 
 ---
 
 ## 🎨 Color Palette Reference
 
-| Token Role | Inspiration in `Juma.jpeg` | Juma Dark | Juma Light |
+| Token Role | Inspiration in Juma's Photos | Juma Dark | Juma Light |
 | :--- | :--- | :---: | :---: |
-| **Main Editor Background** | Car interior espresso / Sunlit oat horizon | `#1B1712` | `#F4ECE0` |
-| **Sidebar & Terminal** | Deep espresso / Warm sand | `#17130F` | `#ECE2D3` |
-| **Activity & Status Bar** | Outer dark / parchment frame | `#14100C` | `#E3D7C5` |
-| **Primary Foreground** | Sunlit cream fluff / Deep espresso ink | `#E3D5BE` | `#2E251B` |
-| **Parameters (Italic)** | Warm secondary parchment / sepia | `#C2B094` | `#524333` |
-| **Keywords & Control** | Juma golden-amber fur | `#E59A3D` | `#A8530F` |
-| **Functions & Methods** | Juma honey-champagne highlight | `#EED38F` | `#684B14` |
-| **Types & Classes** | Twilight sky behind Juma | `#84A9C7` | `#2B5E86` |
-| **Strings** | Countryside meadow sage-olive | `#A0BC75` | `#406425` |
-| **Numbers & Constants** | Juma auburn-copper ear | `#D47B6A` | `#A13A44` |
-| **HTML / JSX Tags** | Juma warm chestnut coat | `#C98258` | `#8E4424` |
-| **Properties & JSON Keys** | Warm sunlit biscuit / hazelnut | `#CEB692` | `#594530` |
-| **Comments (Italic)** | Warm sepia umber (WCAG AA) | `#8E7E66` | `#786650` |
-| **Errors** | Earthy terracotta / brick red | `#D66552` | `#AD3426` |
+| **Main Editor Background** | Deep espresso eyes / Oat-cream chest blaze | `#211B16` | `#F7F0E4` |
+| **Sidebar & Terminal** | Deep cocoa / Soft sand | `#1C1712` | `#EFE6D7` |
+| **Activity & Status Bar** | Outer dark / parchment frame | `#17120E` | `#E6DAC7` |
+| **Primary Foreground** | Milky-cream blaze / Deep espresso eyes | `#E8DDD0` | `#362A1F` |
+| **Parameters (Italic)** | Soft warm biscuit / sepia | `#CBBBA4` | `#594838` |
+| **Keywords & Control** | Pastel *caramelo* fur | `#E8AC6B` | `#A35A14` |
+| **Functions & Methods** | Pastel honey-vanilla ear feathering | `#F0D9A3` | `#6E5214` |
+| **Types & Classes** | Pastel fox-terracotta / chestnut ear | `#DC8576` | `#8F3B36` |
+| **Strings** | Pastel clover meadow sage | `#B0C98E` | `#416B35` |
+| **Numbers & Constants** | Pastel dusty mauve-rose nose | `#D498C0` | `#7B4270` |
+| **HTML / JSX Tags** | Pastel warm cinnamon coat | `#D6946F` | `#8E4E30` |
+| **Properties & JSON Keys** | Pastel toasted biscuit muzzle | `#D8C3A5` | `#624E39` |
+| **Comments (Italic)** | Soft warm sepia (WCAG AA) | `#9A8B7A` | `#7B6B5A` |
+| **Errors** | Soft pastel terracotta / brick red | `#DF7A72` | `#A8423B` |
 
 ---
 
@@ -79,7 +72,7 @@ Both variants keep Juma's signature warm golden-amber coat and cozy espresso/par
    git clone https://github.com/bentodvictor/juma-theme.git
    cd juma-theme
    ```
-2. Validate palette contrast & Dark/Light parity:
+2. Validate palette contrast, pastel chroma, & Dark/Light parity:
    ```bash
    npm test
    ```
@@ -87,7 +80,7 @@ Both variants keep Juma's signature warm golden-amber coat and cozy espresso/par
    ```bash
    npx @vscode/vsce package
    ```
-4. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-2.1.0.vsix`.
+4. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-2.4.0.vsix`.
 
 ### Automatic Day / Night Switching in `settings.json`
 
@@ -112,7 +105,7 @@ Pair **Juma Dark** and **Juma Light** with the **[Neni Font](https://github.com/
 Open [`index.html`](./index.html) in any browser to test both variants live:
 - Instant toggle between **🌙 Juma Dark** and **☀️ Juma Light**.
 - Live syntax-highlighted playground for **TypeScript**, **C#**, **Python**, and **Rust**.
-- Integrated Terminal ANSI preview and click-to-copy swatches with WCAG contrast ratios and `Juma.jpeg` color origins.
+- Integrated Terminal ANSI preview and click-to-copy swatches with WCAG contrast ratios and photo color origins.
 
 ---
 
@@ -125,4 +118,4 @@ Juma Theme is distributed under the **MIT License**. See [LICENSE](./LICENSE) fo
 ## 🤝 Credits
 
 - **[Neni Font](https://github.com/bentodvictor/neni-mono):** The companion ergonomic developer font engineered for 10h+ coding sessions.
-- **Juma:** The best dog and coding companion in the world, whose warm coat, sunlit meadow, and twilight sky colors inspired both the Dark and Light palettes. 🐾
+- **Juma:** The best dog and coding companion in the world, whose *caramelo* coat, cream chest blaze, mauve-rose nose, and espresso eyes inspired every pastel tone in both Dark and Light variants. 🐾

@@ -6,9 +6,10 @@
  *  2. 100% key parity between Juma Dark and Juma Light (colors, semanticTokenColors, tokenColors)
  *  3. Palette <-> VS Code theme <-> index.html hex synchronization
  *  4. WCAG 2.1 AA contrast compliance across editor syntax, comments, UI surfaces, buttons, badges, and terminal ANSI
- *  5. Anti-halation ceiling on primary text (<= 14:1) so 10h+ sessions stay comfortable
- *  6. Minimum OKLab perceptual separation across core syntax roles
- *  7. Distinct list/sidebar interactive states (never invisible inactive selection or colliding hover/selection)
+ *  5. Anti-halation ceiling on primary text (10.5:1 - 14.0:1)
+ *  6. Pastel chroma ceiling on syntax tokens (OKLab C <= 0.13)
+ *  7. Minimum OKLab perceptual separation across core syntax roles (>= 0.085)
+ *  8. Distinct list/sidebar interactive states (never invisible inactive selection or colliding hover/selection)
  */
 
 const fs = require('fs');
@@ -71,11 +72,10 @@ function rgbToOklab({ r, g, b }) {
   const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
   const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
   const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
-  return {
-    L: 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-    A: 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-    B: 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
-  };
+  const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  return { L, A, B, C: Math.hypot(A, B) };
 }
 
 function okDist(hex1, hex2) {
@@ -95,9 +95,10 @@ const dark = readJson('themes/vscode/juma-dark.json');
 const light = readJson('themes/vscode/juma-light.json');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-// 1. Version & icon asset checks
+// 1. Version & asset checks
 assert(pkg.version === palette.version, `Version mismatch: package.json (${pkg.version}) vs palette/colors.json (${palette.version})`);
 assert(fs.existsSync(path.join(ROOT, pkg.icon)), `Missing package.json icon file: ${pkg.icon}`);
+assert(fs.existsSync(path.join(ROOT, 'assets/neni-juma-bg.jpeg')), `Missing repo wallpaper asset: assets/neni-juma-bg.jpeg`);
 for (const entry of pkg.contributes.themes) {
   assert(fs.existsSync(path.join(ROOT, entry.path)), `Missing contributed theme file: ${entry.path}`);
 }
@@ -121,7 +122,7 @@ assert(
   `tokenColors rule count mismatch: dark=${dark.tokenColors.length}, light=${light.tokenColors.length}`
 );
 
-// 3. Per-variant contrast, separation, state distinctness, and palette sync
+// 3. Per-variant contrast, pastel chroma ceiling, separation, state distinctness, and palette sync
 const variants = [
   ['dark', palette.variants.dark, dark],
   ['light', palette.variants.light, light],
@@ -131,7 +132,6 @@ for (const [name, p, theme] of variants) {
   const c = theme.colors;
   const bg = p.base.editor_bg.hex;
 
-  // Validate every hex in theme.colors
   for (const [key, val] of Object.entries(c)) {
     try { hexToRgb(val); } catch (e) { failures.push(`[${name}] ${key}: ${e.message}`); }
   }
@@ -161,10 +161,12 @@ for (const [name, p, theme] of variants) {
   const mainCR = contrast(p.text.main.hex, bg);
   assert(mainCR >= 10.5 && mainCR <= 14.0, `[${name}] Primary text contrast ${mainCR.toFixed(2)}:1 outside anti-halation band [10.5, 14.0]`);
 
-  // All syntax tokens & comments >= 4.5:1 WCAG AA
+  // All syntax tokens & comments >= 4.5:1 WCAG AA and pastel chroma <= 0.13
   for (const [tok, obj] of Object.entries(p.syntax)) {
     const cr = contrast(obj.hex, bg);
     assert(cr >= 4.5, `[${name}] syntax.${tok} (${obj.hex}) contrast ${cr.toFixed(2)}:1 < 4.5:1`);
+    const chroma = rgbToOklab(hexToRgb(obj.hex)).C;
+    assert(chroma <= 0.13, `[${name}] syntax.${tok} (${obj.hex}) OKLab chroma ${chroma.toFixed(3)} > 0.13 (too saturated for pastel)`);
   }
 
   // Line numbers >= 3.0:1 peripheral readability
@@ -235,4 +237,4 @@ console.log(`   - Version: ${pkg.version}`);
 console.log(`   - Workbench UI keys (Dark & Light parity): ${darkColorKeys.length}`);
 console.log(`   - Semantic token rules (Dark & Light parity): ${darkSemKeys.length}`);
 console.log(`   - TextMate tokenColor rules (Dark & Light parity): ${dark.tokenColors.length}`);
-console.log('   - WCAG AA contrast, anti-halation ceiling, OKLab separation, and UI state distinctness: ALL PASS');
+console.log('   - WCAG AA contrast, anti-halation ceiling, pastel chroma ceiling (<=0.13), OKLab separation, and UI state distinctness: ALL PASS');

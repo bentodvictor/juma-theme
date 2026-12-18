@@ -5,6 +5,43 @@ All notable changes to the **Juma Theme** project will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-17
+
+### Changed
+- **Soft Pastel True-to-Juma Palette (`palette/colors.json`, `themes/vscode/juma-dark.json`, `themes/vscode/juma-light.json`)**:
+  - Softened all syntax and UI tokens into gentle, low-fatigue pastel tones (`OKLab C <= 0.13` enforced by `scripts/validate.js`) inspired by Juma's *caramelo* fur, honey-vanilla ear feathering, milky-cream chest blaze, dusty mauve-rose nose, espresso eyes, and clover sage.
+  - Preserved strict WCAG AA (`>= 4.5:1`), anti-halation primary text (`12.72:1` Dark / `12.30:1` Light), OKLab core syntax separation (`0.0984` Dark / `0.0889` Light), and 100% Dark/Light key parity.
+- **Pure Theme Focus**: Kept `assets/neni-juma-bg.jpeg` in the repository for optional manual wallpaper configuration.
+
+### Removed
+- Removed all built-in VS Code workbench CSS background injection (`extension.js`, `assets/juma-background.css`, and `jumaTheme.*` commands/settings) so the extension installs cleanly with zero `[Unsupported]` checksum warnings.
+
+## [2.3.0] - 2026-12-17
+
+### Changed
+- **100% Warm Juma Identity (Zero Cold Blue in Code/UI)**:
+  - Replaced charcoal-dark canvas with warm roasted cocoa-caramel (`#221A13`) in **Juma Dark** and warm golden-cream (`#FAF2E3`) in **Juma Light**.
+  - Replaced cool slate-blue syntax/UI tokens with Juma's **fox-auburn / chestnut ear** (`#E27252` Dark / `#8F2D24` Light) for Types & Classes and **warm honey-gold** (`#D4B27A` / `#684A04`) for info/links, keeping readable blue only in Terminal ANSI Blue.
+  - Raised default background opacity to `0.20` (Dark) / `0.22` (Light) while keeping `>= 10.65:1` worst-case primary text contrast over the art.
+
+### Fixed
+- **Background Image Visibility in VS Code (`extension.js`, `assets/juma-background.css`)**: Added `background-color: transparent !important;` to `.monaco-editor`, `.monaco-editor-background`, `.monaco-editor .margin`, `.editor-group-container`, `.editor-container`, and `.editor-instance` inside `.part.editor` so VS Code's opaque editor layers no longer hide `.part.editor::before`.
+
+## [2.2.0] - 2026-12-17
+
+### Added
+- **Optional Background Image for Both Juma Dark & Juma Light**:
+  - Bundled `assets/juma-bg.jpeg` (optimized `1920x1080` sunset pixel-art of Juma) and `assets/juma-background.css`.
+  - Added zero-dependency `extension.js` with Command Palette commands: `Juma Theme: Enable Background Image (Dark & Light)`, `Juma Theme: Disable Background Image`, and `Juma Theme: Copy Background Settings (Custom CSS / Background)`, plus `jumaTheme.background.*` configuration settings.
+  - Engineered a left-to-right readability scrim (`codeScrim: 0.55`) so code on the left retains `>11:1` contrast over the art while Juma shines on the lower-right (`13%` Dark / `15%` Light).
+- **Live Background Preview in Web Specimen (`index.html`)**: Added Background On/Off toggle and BG Opacity slider (`0%–25%`) across both Dark and Light variants.
+- **Over-Background Readability Checks (`scripts/validate.js`)**: Validates worst-case primary text contrast (`>= 10.5:1`) over the brightest Dark background pixel and darkest Light background pixel, plus extension entry point and background asset checks.
+
+### Changed
+- **True-to-Juma Palette Calibration (`palette/colors.json`, `themes/vscode/juma-dark.json`, `themes/vscode/juma-light.json`)**:
+  - Calibrated all tokens against Juma's 6 new reference photos and sunset background art: deep espresso-eye Dark canvas (`#1C1713`), milky-cream chest-blaze Light canvas (`#F6EFE4`), Brazilian *caramelo* golden-cinnamon keywords (`#E29244` / `#9E4C0E`), sunlit ear-feathering functions (`#F0CC7E` / `#66450B`), dusty mauve-rose nose constants (`#D68896` / `#8F3C56`), clover-meadow strings (`#9BBF7A` / `#3E6728`), cinnamon-auburn tags (`#CE7C4E` / `#964420`), and twilight periwinkle-slate types (`#90A4C8` / `#365985`).
+  - Maintained WCAG AA contrast (`>= 4.5:1`), anti-halation primary text (`13.12:1` Dark / `13.28:1` Light), OKLab core syntax separation (`0.1108` Dark / `0.0942` Light), and 100% Dark/Light key parity (`326` workbench keys, `30` semantic rules, `34` TextMate rules).
+
 ## [2.1.0] - 2026-12-03
 
 ### Added

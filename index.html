@@ -4,59 +4,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juma Theme (Dark &amp; Light) 🐾 — Web Specimen &amp; Playground</title>
-  <meta name="description" content="Interactive web specimen for Juma Theme — an ergonomic warm-sepia Dark & Light theme family inspired by Juma the dog, built for 10h+ daily coding sessions.">
+  <meta name="description" content="Interactive web specimen for Juma Theme — a soft, pastel, warm-sepia Dark & Light theme family inspired by Juma the dog, built for 10h+ daily coding sessions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root, [data-variant="dark"] {
-      --bg-main: #1B1712;
-      --bg-surface: #17130F;
-      --bg-frame: #14100C;
-      --bg-card: #231D16;
-      --bg-hover: #2B241B;
-      --border-color: #2F261D;
-      --fg-main: #E3D5BE;
-      --fg-muted: #C2B094;
-      --fg-subtle: #9F8E74;
-      --fg-disabled: #726552;
-      --syn-keyword: #E59A3D;
-      --syn-function: #EED38F;
-      --syn-string: #A0BC75;
-      --syn-comment: #8E7E66;
-      --syn-type: #84A9C7;
-      --syn-constant: #D47B6A;
-      --syn-property: #CEB692;
-      --syn-operator: #B39F84;
-      --syn-punct: #918069;
-      --syn-tag: #C98258;
-      --syn-error: #D66552;
-      --shadow-color: rgba(0, 0, 0, 0.42);
+      --bg-main: #211B16;
+      --bg-surface: #1C1712;
+      --bg-frame: #17120E;
+      --bg-card: #2B231C;
+      --bg-hover: #342B22;
+      --border-color: #382E25;
+      --fg-main: #E8DDD0;
+      --fg-muted: #CBBBA4;
+      --fg-subtle: #A89882;
+      --fg-disabled: #7B6D5C;
+      --syn-keyword: #E8AC6B;
+      --syn-function: #F0D9A3;
+      --syn-string: #B0C98E;
+      --syn-comment: #9A8B7A;
+      --syn-type: #DC8576;
+      --syn-constant: #D498C0;
+      --syn-property: #D8C3A5;
+      --syn-operator: #BDA990;
+      --syn-punct: #9B8A76;
+      --syn-tag: #D6946F;
+      --syn-error: #DF7A72;
+      --shadow-color: rgba(0, 0, 0, 0.35);
     }
 
     [data-variant="light"] {
-      --bg-main: #F4ECE0;
-      --bg-surface: #ECE2D3;
-      --bg-frame: #E3D7C5;
-      --bg-card: #FAF4EB;
-      --bg-hover: #E5DAC9;
-      --border-color: #D5C5AE;
-      --fg-main: #2E251B;
-      --fg-muted: #524333;
-      --fg-subtle: #685642;
-      --fg-disabled: #95826B;
-      --syn-keyword: #A8530F;
-      --syn-function: #684B14;
-      --syn-string: #406425;
-      --syn-comment: #786650;
-      --syn-type: #2B5E86;
-      --syn-constant: #A13A44;
-      --syn-property: #594530;
-      --syn-operator: #63523E;
-      --syn-punct: #78654F;
-      --syn-tag: #8E4424;
-      --syn-error: #AD3426;
-      --shadow-color: rgba(46, 37, 27, 0.12);
+      --bg-main: #F7F0E4;
+      --bg-surface: #EFE6D7;
+      --bg-frame: #E6DAC7;
+      --bg-card: #FCF8F0;
+      --bg-hover: #E8DCC9;
+      --border-color: #D8C8B0;
+      --fg-main: #362A1F;
+      --fg-muted: #594838;
+      --fg-subtle: #6B5846;
+      --fg-disabled: #988572;
+      --syn-keyword: #A35A14;
+      --syn-function: #6E5214;
+      --syn-string: #416B35;
+      --syn-comment: #7B6B5A;
+      --syn-type: #8F3B36;
+      --syn-constant: #7B4270;
+      --syn-property: #624E39;
+      --syn-operator: #685644;
+      --syn-punct: #7B6A58;
+      --syn-tag: #8E4E30;
+      --syn-error: #A8423B;
+      --shadow-color: rgba(54, 42, 31, 0.10);
     }
 
     * {
@@ -116,7 +116,7 @@
     p.subtitle {
       font-size: 1.08rem;
       color: var(--fg-muted);
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -203,7 +203,7 @@
       border: 1px solid var(--border-color);
       border-top: none;
       border-radius: 0 0 10px 10px;
-      padding: 1.5rem;
+      padding: 1.75rem 1.5rem 2.25rem;
       overflow-x: auto;
       box-shadow: 0 12px 32px var(--shadow-color);
     }
@@ -340,6 +340,7 @@
       transform: translateY(8px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
     }
 
     .toast.show {
@@ -375,14 +376,15 @@
     </div>
     <h1>🐾 Juma Theme</h1>
     <p class="subtitle">
-      An ergonomic warm-sepia <strong>Dark &amp; Light</strong> theme family sampled from <strong>Juma.jpeg</strong> — golden-amber coat, auburn ear, sunlit olive meadow, and muted twilight sky tuned for 10h+ daily coding sessions.
+      A soft, pastel, true-to-Juma <strong>Dark &amp; Light</strong> theme family — <em>caramelo</em> fur, honey-vanilla ear feathering, milky-cream chest blaze, dusty mauve-rose nose, espresso eyes, and clover sage tuned for zero eye fatigue during 10h+ coding sessions.
     </p>
 
     <div class="badge-bar">
       <span class="badge">Juma Dark &amp; Juma Light</span>
+      <span class="badge">Soft Pastel Ergonomics</span>
       <span class="badge">WCAG AA Verified (4.5:1+)</span>
-      <span class="badge">Anti-Halation (~12:1 Text)</span>
-      <a href="palette/colors.json" class="badge">Palette JSON v2.1.0</a>
+      <span class="badge">Anti-Halation (~12.5:1 Text)</span>
+      <a href="palette/colors.json" class="badge">Palette JSON v2.4.0</a>
       <a href="https://github.com/bentodvictor/neni-mono" class="badge">Pairs with Neni Font</a>
     </div>
   </header>
@@ -431,7 +433,7 @@
     <section>
       <h2>
         <span>🎨 Active Variant Palette (<span id="variantLabel">Juma Dark</span>)</span>
-        <span style="font-size: 0.85rem; color: var(--fg-subtle); font-weight: 400;">Sampled from Juma.jpeg · Click any swatch to copy Hex</span>
+        <span style="font-size: 0.85rem; color: var(--fg-subtle); font-weight: 400;">Soft pastel Juma palette · Click any swatch to copy Hex</span>
       </h2>
       <div class="swatch-grid" id="swatchGrid"></div>
     </section>
@@ -439,7 +441,7 @@
     <section>
       <h2>
         <span>💻 Integrated Terminal ANSI Palette</span>
-        <span style="font-size: 0.85rem; color: var(--fg-subtle); font-weight: 400;">Distinct semantic CLI colors for git, test runners, and shells</span>
+        <span style="font-size: 0.85rem; color: var(--fg-subtle); font-weight: 400;">Soft, readable semantic CLI colors for git, test runners, and shells</span>
       </h2>
       <div class="terminal-preview" id="terminalPreview"></div>
     </section>
@@ -455,72 +457,72 @@
   <script>
     const palettes = {
       dark: [
-        { role: "Editor Background", origin: "Car interior espresso", hex: "#1B1712", cr: "Canvas" },
-        { role: "Sidebar & Terminal", origin: "Deep espresso frame", hex: "#17130F", cr: "Surface" },
-        { role: "Primary Foreground", origin: "Sunlit cream fluff", hex: "#E3D5BE", cr: "12.33:1" },
-        { role: "Keywords & Control", origin: "Juma golden-amber fur", hex: "#E59A3D", cr: "7.66:1" },
-        { role: "Functions & Methods", origin: "Juma honey highlight", hex: "#EED38F", cr: "12.18:1" },
-        { role: "Types & Classes", origin: "Juma twilight sky blue", hex: "#84A9C7", cr: "7.20:1" },
-        { role: "Strings", origin: "Countryside sage-olive", hex: "#A0BC75", cr: "8.44:1" },
-        { role: "Numbers & Constants", origin: "Juma auburn-copper ear", hex: "#D47B6A", cr: "5.81:1" },
-        { role: "HTML / JSX Tags", origin: "Juma chestnut coat", hex: "#C98258", cr: "5.84:1" },
-        { role: "Properties & Keys", origin: "Sunlit warm biscuit", hex: "#CEB692", cr: "9.25:1" },
-        { role: "Comments (Italic)", origin: "Warm sepia umber", hex: "#8E7E66", cr: "4.52:1 AA" },
-        { role: "Errors", origin: "Earthy terracotta", hex: "#D66552", cr: "4.96:1 AA" }
+        { role: "Editor Background", origin: "Soft cocoa-sepia (Juma's eyes)", hex: "#211B16", cr: "Canvas" },
+        { role: "Sidebar & Terminal", origin: "Deep cocoa frame", hex: "#1C1712", cr: "Surface" },
+        { role: "Primary Foreground", origin: "Milky-cream chest blaze", hex: "#E8DDD0", cr: "12.72:1" },
+        { role: "Keywords & Control", origin: "Pastel caramelo fur", hex: "#E8AC6B", cr: "8.55:1" },
+        { role: "Functions & Methods", origin: "Pastel honey-vanilla ear", hex: "#F0D9A3", cr: "12.29:1" },
+        { role: "Types & Classes", origin: "Pastel fox-terracotta ear", hex: "#DC8576", cr: "6.21:1" },
+        { role: "Strings", origin: "Pastel clover sage", hex: "#B0C98E", cr: "9.40:1" },
+        { role: "Numbers & Constants", origin: "Pastel mauve-rose nose", hex: "#D498C0", cr: "7.34:1" },
+        { role: "HTML / JSX Tags", origin: "Pastel warm cinnamon", hex: "#D6946F", cr: "6.75:1" },
+        { role: "Properties & Keys", origin: "Pastel biscuit muzzle", hex: "#D8C3A5", cr: "9.95:1" },
+        { role: "Comments (Italic)", origin: "Soft warm sepia", hex: "#9A8B7A", cr: "5.15:1 AA" },
+        { role: "Errors", origin: "Soft pastel terracotta", hex: "#DF7A72", cr: "5.81:1 AA" }
       ],
       light: [
-        { role: "Editor Parchment", origin: "Sunlit horizon oat", hex: "#F4ECE0", cr: "Canvas" },
-        { role: "Sidebar & Terminal", origin: "Warm sand frame", hex: "#ECE2D3", cr: "Surface" },
-        { role: "Primary Espresso", origin: "Deep espresso ink", hex: "#2E251B", cr: "12.83:1" },
-        { role: "Keywords & Control", origin: "Rich burnt Juma amber", hex: "#A8530F", cr: "4.58:1 AA" },
-        { role: "Functions & Methods", origin: "Toasted bronze-ochre", hex: "#684B14", cr: "6.88:1" },
-        { role: "Types & Classes", origin: "Deep twilight sky blue", hex: "#2B5E86", cr: "5.88:1" },
-        { role: "Strings", origin: "Deep olive-moss", hex: "#406425", cr: "5.84:1" },
-        { role: "Numbers & Constants", origin: "Deep auburn russet", hex: "#A13A44", cr: "5.59:1" },
-        { role: "HTML / JSX Tags", origin: "Juma warm chestnut", hex: "#8E4424", cr: "6.02:1" },
-        { role: "Properties & Keys", origin: "Dark roasted hazelnut", hex: "#594530", cr: "7.73:1" },
-        { role: "Comments (Italic)", origin: "Muted warm sepia", hex: "#786650", cr: "4.70:1 AA" },
-        { role: "Errors", origin: "Earthy brick red", hex: "#AD3426", cr: "5.44:1" }
+        { role: "Editor Parchment", origin: "Soft oat-cream chest blaze", hex: "#F7F0E4", cr: "Canvas" },
+        { role: "Sidebar & Terminal", origin: "Soft sand parchment", hex: "#EFE6D7", cr: "Surface" },
+        { role: "Primary Espresso", origin: "Juma's deep espresso eyes", hex: "#362A1F", cr: "12.30:1" },
+        { role: "Keywords & Control", origin: "Soft toasted caramelo", hex: "#A35A14", cr: "4.60:1 AA" },
+        { role: "Functions & Methods", origin: "Soft honey-ochre ear", hex: "#6E5214", cr: "6.44:1" },
+        { role: "Types & Classes", origin: "Soft chestnut-terracotta", hex: "#8F3B36", cr: "6.51:1" },
+        { role: "Strings", origin: "Soft clover sage", hex: "#416B35", cr: "5.49:1" },
+        { role: "Numbers & Constants", origin: "Soft cocoa-mauve nose", hex: "#7B4270", cr: "6.49:1" },
+        { role: "HTML / JSX Tags", origin: "Soft warm cinnamon", hex: "#8E4E30", cr: "5.65:1" },
+        { role: "Properties & Keys", origin: "Soft roasted biscuit", hex: "#624E39", cr: "6.95:1" },
+        { role: "Comments (Italic)", origin: "Muted warm sepia", hex: "#7B6B5A", cr: "4.53:1 AA" },
+        { role: "Errors", origin: "Soft brick red", hex: "#A8423B", cr: "5.29:1" }
       ]
     };
 
     const ansiPalettes = {
       dark: [
-        { name: "Red", hex: "#D66552" },
-        { name: "Green", hex: "#9AB86E" },
-        { name: "Yellow", hex: "#E59A3D" },
-        { name: "Blue", hex: "#84A9C7" },
-        { name: "Magenta", hex: "#C48494" },
-        { name: "Cyan", hex: "#7FB3A8" },
-        { name: "BrightBlk", hex: "#877863" },
-        { name: "White", hex: "#EDE2CE" }
+        { name: "Red", hex: "#DF7A72" },
+        { name: "Green", hex: "#B0C98E" },
+        { name: "Yellow", hex: "#E8AC6B" },
+        { name: "Blue", hex: "#98AEC4" },
+        { name: "Magenta", hex: "#D498C0" },
+        { name: "Cyan", hex: "#8EBDB2" },
+        { name: "BrightBlk", hex: "#8E7F6E" },
+        { name: "White", hex: "#F2E9DC" }
       ],
       light: [
-        { name: "Red", hex: "#AD3426" },
-        { name: "Green", hex: "#406425" },
-        { name: "Yellow", hex: "#9A5C0E" },
-        { name: "Blue", hex: "#2B5E86" },
-        { name: "Magenta", hex: "#87435A" },
-        { name: "Cyan", hex: "#2E6B64" },
-        { name: "BrightBlk", hex: "#685642" },
-        { name: "Black", hex: "#2E251B" }
+        { name: "Red", hex: "#A8423B" },
+        { name: "Green", hex: "#416B35" },
+        { name: "Yellow", hex: "#945F1C" },
+        { name: "Blue", hex: "#446282" },
+        { name: "Magenta", hex: "#7B4270" },
+        { name: "Cyan", hex: "#366F66" },
+        { name: "BrightBlk", hex: "#6B5846" },
+        { name: "Black", hex: "#362A1F" }
       ]
     };
 
     const snippets = {
-      ts: `<span class="ln"> 1</span><span class="c">// Juma Theme v2.1.0 — TypeScript &amp; React Ergonomic Specimen</span>
+      ts: `<span class="ln"> 1</span><span class="c">// Juma Theme v2.4.0 — Soft Pastel TypeScript Specimen</span>
 <span class="ln"> 2</span><span class="k">export interface</span> <span class="t">SessionProfile</span> <span class="u">{</span>
 <span class="ln"> 3</span>  <span class="k">readonly</span> <span class="p">variant</span><span class="u">:</span> <span class="s">"dark"</span> <span class="o">|</span> <span class="s">"light"</span><span class="u">;</span>
 <span class="ln"> 4</span>  <span class="k">readonly</span> <span class="p">hoursPlanned</span><span class="u">:</span> <span class="t">number</span><span class="u">;</span>
 <span class="ln"> 5</span><span class="u">}</span>
 <span class="ln"> 6</span>
 <span class="ln"> 7</span><span class="k">export async function</span> <span class="f">applyJumaTheme</span><span class="u">(</span><span class="m">profile</span><span class="u">:</span> <span class="t">SessionProfile</span><span class="u">):</span> <span class="t">Promise</span><span class="u">&lt;</span><span class="t">boolean</span><span class="u">&gt; {</span>
-<span class="ln"> 8</span>  <span class="k">const</span> <span class="v">canvas</span> <span class="o">=</span> <span class="m">profile</span><span class="u">.</span><span class="p">variant</span> <span class="o">===</span> <span class="s">"dark"</span> <span class="o">?</span> <span class="s">"#1B1712"</span> <span class="o">:</span> <span class="s">"#F4ECE0"</span><span class="u">;</span>
+<span class="ln"> 8</span>  <span class="k">const</span> <span class="v">canvas</span> <span class="o">=</span> <span class="m">profile</span><span class="u">.</span><span class="p">variant</span> <span class="o">===</span> <span class="s">"dark"</span> <span class="o">?</span> <span class="s">"#211B16"</span> <span class="o">:</span> <span class="s">"#F7F0E4"</span><span class="u">;</span>
 <span class="ln"> 9</span>  <span class="v">console</span><span class="u">.</span><span class="f">info</span><span class="u">(</span><span class="s">\`Juma (\</span><span class="g">\${</span><span class="m">profile</span><span class="u">.</span><span class="p">variant</span><span class="g">}</span><span class="s">) ready @ </span><span class="g">\${</span><span class="v">canvas</span><span class="g">}</span><span class="s"> — 🐾\`</span><span class="u">);</span>
 <span class="ln">10</span>  <span class="k">return</span> <span class="m">profile</span><span class="u">.</span><span class="p">hoursPlanned</span> <span class="o">&gt;=</span> <span class="n">10</span> <span class="o">&amp;&amp;</span> <span class="n">true</span><span class="u">;</span>
 <span class="ln">11</span><span class="u">}</span>`,
 
-      csharp: `<span class="ln"> 1</span><span class="c">// Juma Theme v2.1.0 — C# / .NET Ergonomic Specimen</span>
+      csharp: `<span class="ln"> 1</span><span class="c">// Juma Theme v2.4.0 — Soft Pastel C# / .NET Specimen</span>
 <span class="ln"> 2</span><span class="k">public sealed record</span> <span class="t">Companion</span><span class="u">(</span><span class="t">string</span> <span class="m">Name</span><span class="u">,</span> <span class="t">int</span> <span class="m">Treats</span> <span class="o">=</span> <span class="n">100</span><span class="u">);</span>
 <span class="ln"> 3</span>
 <span class="ln"> 4</span><span class="k">public sealed class</span> <span class="t">JumaSessionService</span>
@@ -534,7 +536,7 @@
 <span class="ln">12</span>    <span class="u">}</span>
 <span class="ln">13</span><span class="u">}</span>`,
 
-      python: `<span class="ln"> 1</span><span class="c"># Juma Theme v2.1.0 — Python Ergonomic Specimen</span>
+      python: `<span class="ln"> 1</span><span class="c"># Juma Theme v2.4.0 — Soft Pastel Python Specimen</span>
 <span class="ln"> 2</span><span class="k">from</span> <span class="t">dataclasses</span> <span class="k">import</span> <span class="f">dataclass</span>
 <span class="ln"> 3</span>
 <span class="ln"> 4</span><span class="k">@dataclass</span>
@@ -548,7 +550,7 @@
 <span class="ln">12</span>            <span class="k">return</span> <span class="s">f"Happy tail wags from </span><span class="g">{</span><span class="self">self</span><span class="u">.</span><span class="p">name</span><span class="g">}</span><span class="s">! (</span><span class="g">{</span><span class="v">total</span><span class="g">}</span><span class="s"> treats) 🐾"</span>
 <span class="ln">13</span>        <span class="k">return</span> <span class="s">"Need more treats first!"</span>`,
 
-      rust: `<span class="ln"> 1</span><span class="c">// Juma Theme v2.1.0 — Rust Ergonomic Specimen</span>
+      rust: `<span class="ln"> 1</span><span class="c">// Juma Theme v2.4.0 — Soft Pastel Rust Specimen</span>
 <span class="ln"> 2</span><span class="k">pub struct</span> <span class="t">JumaPalette</span><span class="u">&lt;</span><span class="n">'a</span><span class="u">&gt; {</span>
 <span class="ln"> 3</span>    <span class="k">pub</span> <span class="p">name</span><span class="u">:</span> <span class="o">&amp;</span><span class="n">'a</span> <span class="t">str</span><span class="u">,</span>
 <span class="ln"> 4</span>    <span class="k">pub</span> <span class="p">hours_coded</span><span class="u">:</span> <span class="t">u32</span><span class="u">,</span>
@@ -594,10 +596,10 @@
           <span style="color:${byName.Green}">✔</span> <span style="color:${byName.Blue}">juma-theme</span> <span style="color:${byName.BrightBlk}">on</span> <span style="color:${byName.Magenta}">⎇ main</span> <span style="color:${byName.Yellow}">$ npm run validate</span>
         </div>
         <div>
-          <span style="color:${byName.Green}">PASS</span> <span style="color:${byName.Cyan}">scripts/validate.js</span> <span style="color:${byName.BrightBlk}">(WCAG AA + OKLab separation + Dark/Light parity)</span>
+          <span style="color:${byName.Green}">PASS</span> <span style="color:${byName.Cyan}">scripts/validate.js</span> <span style="color:${byName.BrightBlk}">(Soft pastel True-Juma WCAG AA + OKLab)</span>
         </div>
         <div>
-          <span style="color:${byName.Red}">ERR!</span> <span style="color:${byName.BrightBlk}">sample error indicator ·</span> <span style="color:${byName.Yellow}">WARN</span> <span style="color:${byName.BrightBlk}">sample warning ·</span> <span style="color:${byName.Blue}">INFO</span> <span style="color:${byName.BrightBlk}">twilight sky accent</span>
+          <span style="color:${byName.Red}">ERR!</span> <span style="color:${byName.BrightBlk}">sample error indicator ·</span> <span style="color:${byName.Yellow}">WARN</span> <span style="color:${byName.BrightBlk}">sample warning ·</span> <span style="color:${byName.Blue}">INFO</span> <span style="color:${byName.BrightBlk}">soft terminal accent</span>
         </div>
         <div class="ansi-strip">
           ${ansi.map(a => `<div class="ansi-chip" style="color:${a.hex}; background:var(--bg-main);" onclick="copyHex('${a.hex}')">${a.name}<br>${a.hex}</div>`).join('')}
