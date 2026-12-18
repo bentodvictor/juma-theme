@@ -9,7 +9,8 @@
  *  5. Anti-halation ceiling on primary text (10.5:1 - 14.0:1)
  *  6. Pastel chroma ceiling on syntax tokens (OKLab C <= 0.13)
  *  7. Minimum OKLab perceptual separation across core syntax roles (>= 0.085)
- *  8. Distinct list/sidebar interactive states (never invisible inactive selection or colliding hover/selection)
+ *  8. Colorblindness (Deuteranopia & Protanopia) separation across status colors (OKLab >= 0.065)
+ *  9. Distinct list/sidebar interactive states (never invisible inactive selection or colliding hover/selection)
  */
 
 const fs = require('fs');
@@ -32,6 +33,15 @@ function hexToRgb(hex) {
     b: parseInt(clean.slice(4, 6), 16),
     a: clean.length === 8 ? parseInt(clean.slice(6, 8), 16) / 255 : 1,
   };
+}
+
+function rgbToHex({ r, g, b }) {
+  return (
+    '#' +
+    [r, g, b]
+      .map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'))
+      .join('')
+  );
 }
 
 function blend(fgHex, bgHex) {
@@ -84,6 +94,31 @@ function okDist(hex1, hex2) {
   return Math.sqrt((c1.L - c2.L) ** 2 + (c1.A - c2.A) ** 2 + (c1.B - c2.B) ** 2);
 }
 
+// Viénot 1999 sRGB-linear colorblindness simulation
+function simulateCVD(hex, type) {
+  const { r, g, b } = hexToRgb(hex);
+  const toLin = v => {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const fromLin = v => {
+    const c = Math.max(0, Math.min(1, v));
+    return 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+  };
+  const R = toLin(r), G = toLin(g), B = toLin(b);
+  let r2, g2, b2;
+  if (type === 'deuteranopia') {
+    r2 = 0.367322 * R + 0.860646 * G - 0.227968 * B;
+    g2 = 0.280085 * R + 0.672501 * G + 0.047413 * B;
+    b2 = -0.011820 * R + 0.042940 * G + 0.968881 * B;
+  } else {
+    r2 = 0.152286 * R + 1.052583 * G - 0.204868 * B;
+    g2 = 0.114503 * R + 0.786281 * G + 0.099216 * B;
+    b2 = -0.003882 * R - 0.048116 * G + 1.051998 * B;
+  }
+  return rgbToHex({ r: fromLin(r2), g: fromLin(g2), b: fromLin(b2) });
+}
+
 const failures = [];
 function assert(cond, msg) {
   if (!cond) failures.push(msg);
@@ -122,7 +157,7 @@ assert(
   `tokenColors rule count mismatch: dark=${dark.tokenColors.length}, light=${light.tokenColors.length}`
 );
 
-// 3. Per-variant contrast, pastel chroma ceiling, separation, state distinctness, and palette sync
+// 3. Per-variant contrast, pastel chroma, separation, CVD safety, state distinctness, and palette sync
 const variants = [
   ['dark', palette.variants.dark, dark],
   ['light', palette.variants.light, light],
@@ -177,6 +212,19 @@ for (const [name, p, theme] of variants) {
   for (const [st, obj] of Object.entries(p.status)) {
     const cr = contrast(obj.hex, bg);
     assert(cr >= 4.5, `[${name}] status.${st} (${obj.hex}) contrast ${cr.toFixed(2)}:1 < 4.5:1`);
+  }
+
+  // Colorblindness (Deuteranopia & Protanopia) separation across status colors (>= 0.065)
+  const statusPairs = [
+    ['error', 'inserted'],
+    ['error', 'warning'],
+    ['warning', 'inserted'],
+  ];
+  for (const cvd of ['deuteranopia', 'protanopia']) {
+    for (const [s1, s2] of statusPairs) {
+      const d = okDist(simulateCVD(p.status[s1].hex, cvd), simulateCVD(p.status[s2].hex, cvd));
+      assert(d >= 0.065, `[${name}] CVD (${cvd}) status pair ${s1}<->${s2} too close (d=${d.toFixed(4)} < 0.065)`);
+    }
   }
 
   // Core syntax perceptual separation (OKLab >= 0.085)
@@ -237,4 +285,4 @@ console.log(`   - Version: ${pkg.version}`);
 console.log(`   - Workbench UI keys (Dark & Light parity): ${darkColorKeys.length}`);
 console.log(`   - Semantic token rules (Dark & Light parity): ${darkSemKeys.length}`);
 console.log(`   - TextMate tokenColor rules (Dark & Light parity): ${dark.tokenColors.length}`);
-console.log('   - WCAG AA contrast, anti-halation ceiling, pastel chroma ceiling (<=0.13), OKLab separation, and UI state distinctness: ALL PASS');
+console.log('   - WCAG AA contrast, anti-halation ceiling, pastel chroma (<=0.13), OKLab separation, CVD (Deuteranopia/Protanopia) safety, and UI state distinctness: ALL PASS');

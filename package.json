@@ -1,8 +1,8 @@
 {
   "name": "juma-theme",
   "displayName": "Juma Theme",
-  "description": "A soft, pastel, warm-sepia Dark & Light theme family inspired by Juma the dog, calibrated with WCAG AA contrast and anti-halation comfort for 10h+ daily coding sessions.",
-  "version": "2.4.0",
+  "description": "A warm Noir pastel Dark & Light theme family inspired by Juma the dog — sober, anti-rainbow, colorblind-safe, and engineered for 10h+ coding sessions.",
+  "version": "3.0.0",
   "publisher": "bentodvictor",
   "author": {
     "name": "Victor D Bento",
@@ -16,11 +16,12 @@
     "dark-theme",
     "light-theme",
     "juma",
+    "noir",
     "pastel",
-    "sepia",
     "warm",
     "ergonomic",
-    "low-contrast",
+    "colorblind-friendly",
+    "accessible",
     "eye-care",
     "wcag",
     "semantic-highlighting",
@@ -41,7 +42,7 @@
     "Themes"
   ],
   "galleryBanner": {
-    "color": "#211B16",
+    "color": "#161311",
     "theme": "dark"
   },
   "contributes": {

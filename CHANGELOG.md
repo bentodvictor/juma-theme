@@ -5,6 +5,15 @@ All notable changes to the **Juma Theme** project will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-18
+
+### Changed
+- **Warm Noir Pastel Redesign (`palette/colors.json`, `themes/vscode/juma-dark.json`, `themes/vscode/juma-light.json`)**:
+  - Shifted to a sober, anti-rainbow **Warm Noir** monochrome hierarchy (`#161311` / `#E4DDD3` Dark `13.72:1`; `#F6F2EC` / `#2B2622` Light `13.42:1`) where properties, operators, punctuation, and comments sit quietly in warm grayscale while pastel Juma accents (*caramelo* `#E6AA6C`/`#9E5B14`, honey-cream `#EEDBB0`/`#6B5118`, clay-auburn `#D6867A`/`#8C3C3A`, mauve-rose `#CE9EC0`/`#7A4372`) highlight key syntax.
+  - **Colorblind-Safe (CVD) Status & Diff System**: Replaced red-vs-green reliance with coral-rose errors (`#D86E74` / `#9E2F3C`), mineral-teal strings/additions (`#7EC2B4` / `#236B62`), higher-luminance Juma amber warnings (`#E8BE78` / `#946312`), and sober Noir slate info (`#8FAAC4` / `#355D80`), plus `italic`, `underline`, and `strikethrough` typographic cues.
+- **Automated CVD Gate (`scripts/validate.js`)**: Added Viénot 1999 Deuteranopia & Protanopia simulation checks (`OKLab d >= 0.065` across `error`, `warning`, and `inserted`).
+- **Specimen (`index.html`)**: Added **SQL / JSON** specimen tab and an Accessibility & Status strip.
+
 ## [2.4.0] - 2026-12-17
 
 ### Changed

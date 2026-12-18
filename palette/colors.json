@@ -1,296 +1,296 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "name": "Juma Color Palette",
-  "version": "2.4.0",
-  "description": "Canonical soft-pastel, warm-sepia color definitions for Juma Dark and Juma Light, sampled from Juma's photos and calibrated for zero eye fatigue during 10h+ daily coding sessions.",
+  "version": "3.0.0",
+  "description": "Canonical Warm Noir Pastel color definitions for Juma Dark and Juma Light — sober, anti-rainbow, colorblind-safe, and calibrated for 10h+ daily coding sessions.",
   "author": "Victor D Bento <https://github.com/bentodvictor>",
   "variants": {
     "dark": {
       "base": {
         "editor_bg": {
-          "hex": "#211B16",
-          "description": "Main editor soft warm cocoa-sepia background (Juma's deep espresso eyes)"
+          "hex": "#161311",
+          "description": "Main editor warm Noir charcoal canvas (zero glare)"
         },
         "sidebar_bg": {
-          "hex": "#1C1712",
-          "description": "Side bar, explorer & panel background"
+          "hex": "#12100E",
+          "description": "Side bar, explorer & panel deep Noir surface"
         },
         "activitybar_bg": {
-          "hex": "#17120E",
-          "description": "Activity bar, title bar & status bar deep espresso frame"
+          "hex": "#0F0D0B",
+          "description": "Activity bar, title bar & status bar outer Noir frame"
         },
         "panel_bg": {
-          "hex": "#1C1712",
+          "hex": "#12100E",
           "description": "Bottom panel & integrated terminal background"
         },
         "elevated_bg": {
-          "hex": "#2B231C",
+          "hex": "#1F1B18",
           "description": "Input, dropdown, hover widget & popup surface"
         },
         "hover_bg": {
-          "hex": "#342B22",
+          "hex": "#26211D",
           "description": "Interactive list hover surface"
         },
         "active_bg": {
-          "hex": "#3E3328",
+          "hex": "#342C26",
           "description": "Active list selection surface"
         },
         "inactive_selection_bg": {
-          "hex": "#30271F",
+          "hex": "#2A2420",
           "description": "Inactive list selection surface (visible when unfocused)"
         },
         "border": {
-          "hex": "#382E25",
+          "hex": "#2E2823",
           "description": "Subtle structural border and divider"
         },
         "line_highlight": {
-          "hex": "#2C241D88",
+          "hex": "#211D1988",
           "description": "Active editor line highlight background"
         },
         "selection": {
-          "hex": "#483A2BB8",
+          "hex": "#3E3329B8",
           "description": "Selected text background"
         }
       },
       "text": {
         "main": {
-          "hex": "#E8DDD0",
-          "description": "Primary foreground text & variables (Juma's milky-cream chest blaze, 12.72:1)"
+          "hex": "#E4DDD3",
+          "description": "Primary foreground text & variables (anti-halation warm bone, 13.72:1)"
         },
         "muted": {
-          "hex": "#CBBBA4",
-          "description": "Parameters, secondary foreground, and active UI labels (9.07:1)"
+          "hex": "#B8ADA1",
+          "description": "Parameters (italic), secondary foreground, and active UI labels (8.39:1)"
         },
         "subtle": {
-          "hex": "#A89882",
-          "description": "Status bar, descriptions, and secondary UI metadata (6.07:1 / 6.62:1 on frame)"
+          "hex": "#9B9085",
+          "description": "Status bar, descriptions, and secondary UI metadata (5.92:1 / 6.21:1 on frame)"
         },
         "disabled": {
-          "hex": "#7B6D5C",
-          "description": "Line numbers and disabled UI elements (3.39:1 peripheral readability)"
+          "hex": "#6E655D",
+          "description": "Line numbers and disabled UI elements (3.24:1 peripheral readability)"
         }
       },
       "syntax": {
         "keywords": {
-          "hex": "#E8AC6B",
-          "description": "Control structures & keywords (pastel Juma caramelo fur, 8.55:1)"
+          "hex": "#E6AA6C",
+          "description": "Control structures & keywords (Juma pastel caramelo fur, 9.10:1)"
         },
         "functions": {
-          "hex": "#F0D9A3",
-          "description": "Functions & method declarations/calls (pastel sunlit honey-vanilla ear feathering, 12.29:1)"
+          "hex": "#EEDBB0",
+          "description": "Functions & method declarations/calls (Juma pastel honey-cream, 13.56:1)"
         },
         "strings": {
-          "hex": "#B0C98E",
-          "description": "String literals (pastel sunlit clover sage, 9.40:1)"
+          "hex": "#7EC2B4",
+          "description": "String literals (sober pastel mineral-teal, CVD-safe, 9.04:1)"
         },
         "comments": {
-          "hex": "#9A8B7A",
-          "description": "Comments & docstrings (soft warm sepia, 5.15:1 WCAG AA)"
+          "hex": "#877E75",
+          "description": "Comments & docstrings (discreet warm Noir umber, italic, 4.64:1 WCAG AA)"
         },
         "types": {
-          "hex": "#DC8576",
-          "description": "Types, classes, structs & interfaces (pastel fox-terracotta ear, 6.21:1)"
+          "hex": "#D6867A",
+          "description": "Types, classes, structs & interfaces (Juma pastel clay-auburn ear, 6.65:1)"
         },
         "constants": {
-          "hex": "#D498C0",
-          "description": "Numbers, booleans, constants & enum members (pastel dusty mauve-rose nose, 7.34:1)"
+          "hex": "#CE9EC0",
+          "description": "Numbers, booleans, constants & enum members (Juma pastel dusty mauve-rose nose, 8.17:1)"
         },
         "properties": {
-          "hex": "#D8C3A5",
-          "description": "Object properties, fields & JSON keys (pastel toasted biscuit muzzle, 9.95:1)"
+          "hex": "#CFC5B8",
+          "description": "Object properties, fields & JSON keys (quiet warm Noir stone, 10.86:1)"
         },
         "operators": {
-          "hex": "#BDA990",
-          "description": "Operators and storage symbols (soft warm sandstone, 7.50:1)"
+          "hex": "#A89E93",
+          "description": "Operators and storage symbols (quiet warm Noir ash, 7.03:1)"
         },
         "punctuation": {
-          "hex": "#9B8A76",
-          "description": "Brackets, delimiters & terminators (soft muted bark, 5.10:1)"
+          "hex": "#857C73",
+          "description": "Brackets, delimiters & terminators (quiet warm Noir smoke, 4.52:1)"
         },
         "tags": {
-          "hex": "#D6946F",
-          "description": "HTML/JSX/XML tags & self/this (pastel warm cinnamon coat, 6.75:1)"
+          "hex": "#D29274",
+          "description": "HTML/JSX/XML tags & self/this (soft pastel cinnamon, 7.14:1)"
         }
       },
       "status": {
         "error": {
-          "hex": "#DF7A72",
-          "description": "Soft pastel terracotta red for errors (5.81:1)"
+          "hex": "#D86E74",
+          "description": "Dusty coral-rose for errors (CVD-safe vs mineral-teal, 5.64:1)"
         },
         "warning": {
-          "hex": "#E5B26B",
-          "description": "Soft pastel ochre for warnings (8.85:1)"
+          "hex": "#E8BE78",
+          "description": "Bright pastel Juma amber for warnings (CVD-safe luminance step, 10.63:1)"
         },
         "info": {
-          "hex": "#CEB68A",
-          "description": "Soft pastel honey-gold for info & hints (8.66:1)"
+          "hex": "#8FAAC4",
+          "description": "Sober Noir slate for info & hints (7.68:1)"
         },
         "inserted": {
-          "hex": "#B0C98E",
-          "description": "Soft pastel clover sage for diff additions (9.40:1)"
+          "hex": "#7EC2B4",
+          "description": "Mineral-teal for diff additions & success (CVD-safe, 9.04:1)"
         }
       },
       "ansi": {
-        "black": { "hex": "#17120E", "description": "ANSI Black" },
-        "bright_black": { "hex": "#8E7F6E", "description": "ANSI Bright Black (readable dim output)" },
-        "red": { "hex": "#DF7A72", "description": "ANSI Red" },
-        "bright_red": { "hex": "#EC938C", "description": "ANSI Bright Red" },
-        "green": { "hex": "#B0C98E", "description": "ANSI Green" },
-        "bright_green": { "hex": "#C6DCAA", "description": "ANSI Bright Green" },
-        "yellow": { "hex": "#E8AC6B", "description": "ANSI Yellow" },
-        "bright_yellow": { "hex": "#F0D9A3", "description": "ANSI Bright Yellow" },
-        "blue": { "hex": "#98AEC4", "description": "ANSI Blue (soft terminal CLI contrast)" },
-        "bright_blue": { "hex": "#B2C6DA", "description": "ANSI Bright Blue" },
-        "magenta": { "hex": "#D498C0", "description": "ANSI Magenta (pastel mauve-rose nose)" },
-        "bright_magenta": { "hex": "#E5B2D4", "description": "ANSI Bright Magenta" },
-        "cyan": { "hex": "#8EBDB2", "description": "ANSI Cyan (soft eucalyptus sage)" },
-        "bright_cyan": { "hex": "#A8D2C8", "description": "ANSI Bright Cyan" },
-        "white": { "hex": "#CBBBA4", "description": "ANSI White" },
-        "bright_white": { "hex": "#F2E9DC", "description": "ANSI Bright White" }
+        "black": { "hex": "#0F0D0B", "description": "ANSI Black" },
+        "bright_black": { "hex": "#827970", "description": "ANSI Bright Black (readable dim output)" },
+        "red": { "hex": "#D86E74", "description": "ANSI Red (dusty coral-rose)" },
+        "bright_red": { "hex": "#E8898E", "description": "ANSI Bright Red" },
+        "green": { "hex": "#7EC2B4", "description": "ANSI Green (mineral-teal)" },
+        "bright_green": { "hex": "#9AD6CA", "description": "ANSI Bright Green" },
+        "yellow": { "hex": "#E6AA6C", "description": "ANSI Yellow (Juma caramelo)" },
+        "bright_yellow": { "hex": "#EEDBB0", "description": "ANSI Bright Yellow" },
+        "blue": { "hex": "#8FAAC4", "description": "ANSI Blue (sober Noir slate)" },
+        "bright_blue": { "hex": "#AAC2DA", "description": "ANSI Bright Blue" },
+        "magenta": { "hex": "#CE9EC0", "description": "ANSI Magenta (Juma mauve-rose)" },
+        "bright_magenta": { "hex": "#E0B6D4", "description": "ANSI Bright Magenta" },
+        "cyan": { "hex": "#7EB8BA", "description": "ANSI Cyan" },
+        "bright_cyan": { "hex": "#9ACFD1", "description": "ANSI Bright Cyan" },
+        "white": { "hex": "#CFC5B8", "description": "ANSI White" },
+        "bright_white": { "hex": "#EFE9E0", "description": "ANSI Bright White" }
       }
     },
     "light": {
       "base": {
         "editor_bg": {
-          "hex": "#F7F0E4",
-          "description": "Main editor soft warm oat-cream background (Juma's milky chest blaze, zero white glare)"
+          "hex": "#F6F2EC",
+          "description": "Main editor warm Noir alabaster canvas (zero white glare)"
         },
         "sidebar_bg": {
-          "hex": "#EFE6D7",
-          "description": "Side bar, explorer & panel soft sand background"
+          "hex": "#EFEAE2",
+          "description": "Side bar, explorer & panel warm parchment surface"
         },
         "activitybar_bg": {
-          "hex": "#E6DAC7",
-          "description": "Activity bar, title bar & status bar deeper parchment frame"
+          "hex": "#E7E1D8",
+          "description": "Activity bar, title bar & status bar outer Noir frame"
         },
         "panel_bg": {
-          "hex": "#EFE6D7",
+          "hex": "#EFEAE2",
           "description": "Bottom panel & integrated terminal background"
         },
         "elevated_bg": {
-          "hex": "#FCF8F0",
+          "hex": "#FAF7F2",
           "description": "Input, dropdown, hover widget & popup surface"
         },
         "hover_bg": {
-          "hex": "#E8DCC9",
+          "hex": "#E7E0D7",
           "description": "Interactive list hover surface"
         },
         "active_bg": {
-          "hex": "#DDD0BA",
+          "hex": "#D8CFC3",
           "description": "Active list selection surface"
         },
         "inactive_selection_bg": {
-          "hex": "#E4D6C1",
+          "hex": "#E2DBD1",
           "description": "Inactive list selection surface (visible when unfocused)"
         },
         "border": {
-          "hex": "#D8C8B0",
+          "hex": "#D6CEC3",
           "description": "Subtle structural border and divider"
         },
         "line_highlight": {
-          "hex": "#EDE2D088",
+          "hex": "#ECE6DD88",
           "description": "Active editor line highlight background"
         },
         "selection": {
-          "hex": "#DFCBB099",
+          "hex": "#DDD3C599",
           "description": "Selected text background"
         }
       },
       "text": {
         "main": {
-          "hex": "#362A1F",
-          "description": "Primary foreground text & variables (Juma's deep espresso eyes, 12.30:1)"
+          "hex": "#2B2622",
+          "description": "Primary foreground text & variables (anti-halation warm ink, 13.42:1)"
         },
         "muted": {
-          "hex": "#594838",
-          "description": "Parameters, secondary foreground, and active UI labels (7.70:1)"
+          "hex": "#4F4740",
+          "description": "Parameters (italic), secondary foreground, and active UI labels (8.16:1)"
         },
         "subtle": {
-          "hex": "#6B5846",
-          "description": "Status bar, descriptions, and secondary UI metadata (5.96:1 / 4.89:1 on frame)"
+          "hex": "#645B53",
+          "description": "Status bar, descriptions, and secondary UI metadata (5.95:1 / 5.11:1 on frame)"
         },
         "disabled": {
-          "hex": "#988572",
-          "description": "Line numbers and disabled UI elements (3.12:1 peripheral readability)"
+          "hex": "#8F857B",
+          "description": "Line numbers and disabled UI elements (3.24:1 peripheral readability)"
         }
       },
       "syntax": {
         "keywords": {
-          "hex": "#A35A14",
-          "description": "Control structures & keywords (soft muted toasted caramelo fur, 4.60:1)"
+          "hex": "#9E5B14",
+          "description": "Control structures & keywords (sober toasted Juma caramelo, 4.75:1)"
         },
         "functions": {
-          "hex": "#6E5214",
-          "description": "Functions & method declarations/calls (soft warm honey-ochre ear feathering, 6.44:1)"
+          "hex": "#6B5118",
+          "description": "Functions & method declarations/calls (sober honey-ochre, 6.69:1)"
         },
         "strings": {
-          "hex": "#416B35",
-          "description": "String literals (soft muted clover sage, 5.49:1)"
+          "hex": "#236B62",
+          "description": "String literals (sober mineral-teal, CVD-safe, 5.62:1)"
         },
         "comments": {
-          "hex": "#7B6B5A",
-          "description": "Comments & docstrings (muted warm sepia, 4.53:1 WCAG AA)"
+          "hex": "#70685F",
+          "description": "Comments & docstrings (discreet Noir umber, italic, 4.91:1 WCAG AA)"
         },
         "types": {
-          "hex": "#8F3B36",
-          "description": "Types, classes, structs & interfaces (soft muted chestnut-terracotta ear, 6.51:1)"
+          "hex": "#8C3C3A",
+          "description": "Types, classes, structs & interfaces (sober chestnut-clay ear, 6.67:1)"
         },
         "constants": {
-          "hex": "#7B4270",
-          "description": "Numbers, booleans, constants & enum members (soft muted cocoa-mauve nose, 6.49:1)"
+          "hex": "#7A4372",
+          "description": "Numbers, booleans, constants & enum members (sober cocoa-mauve nose, 6.55:1)"
         },
         "properties": {
-          "hex": "#624E39",
-          "description": "Object properties, fields & JSON keys (soft roasted biscuit muzzle, 6.95:1)"
+          "hex": "#4E463F",
+          "description": "Object properties, fields & JSON keys (quiet Noir stone, 8.29:1)"
         },
         "operators": {
-          "hex": "#685644",
-          "description": "Operators and storage symbols (soft warm bark, 6.17:1)"
+          "hex": "#615850",
+          "description": "Operators and storage symbols (quiet Noir ash, 6.24:1)"
         },
         "punctuation": {
-          "hex": "#7B6A58",
-          "description": "Brackets, delimiters & terminators (soft walnut, 4.58:1)"
+          "hex": "#756C63",
+          "description": "Brackets, delimiters & terminators (quiet Noir smoke, 4.61:1)"
         },
         "tags": {
-          "hex": "#8E4E30",
-          "description": "HTML/JSX/XML tags & self/this (soft warm cinnamon coat, 5.65:1)"
+          "hex": "#8A4D34",
+          "description": "HTML/JSX/XML tags & self/this (sober cinnamon, 5.90:1)"
         }
       },
       "status": {
         "error": {
-          "hex": "#A8423B",
-          "description": "Soft brick red for errors (5.29:1)"
+          "hex": "#9E2F3C",
+          "description": "Deep crimson-rose for errors (CVD-safe vs mineral-teal, 6.44:1)"
         },
         "warning": {
-          "hex": "#945F1C",
-          "description": "Soft ochre for warnings (4.74:1)"
+          "hex": "#946312",
+          "description": "Warm Juma ochre for warnings (4.65:1)"
         },
         "info": {
-          "hex": "#6E5214",
-          "description": "Soft honey-ochre for info & hints (6.44:1)"
+          "hex": "#355D80",
+          "description": "Sober Noir slate for info & hints (6.22:1)"
         },
         "inserted": {
-          "hex": "#416B35",
-          "description": "Soft clover sage for diff additions (5.49:1)"
+          "hex": "#236B62",
+          "description": "Mineral-teal for diff additions & success (CVD-safe, 5.62:1)"
         }
       },
       "ansi": {
-        "black": { "hex": "#362A1F", "description": "ANSI Black" },
-        "bright_black": { "hex": "#6B5846", "description": "ANSI Bright Black (readable dim output)" },
-        "red": { "hex": "#A8423B", "description": "ANSI Red" },
-        "bright_red": { "hex": "#C2534B", "description": "ANSI Bright Red" },
-        "green": { "hex": "#416B35", "description": "ANSI Green" },
-        "bright_green": { "hex": "#538445", "description": "ANSI Bright Green" },
-        "yellow": { "hex": "#945F1C", "description": "ANSI Yellow" },
-        "bright_yellow": { "hex": "#B07428", "description": "ANSI Bright Yellow" },
-        "blue": { "hex": "#446282", "description": "ANSI Blue (soft terminal CLI contrast)" },
-        "bright_blue": { "hex": "#587A9E", "description": "ANSI Bright Blue" },
-        "magenta": { "hex": "#7B4270", "description": "ANSI Magenta (soft cocoa-mauve)" },
-        "bright_magenta": { "hex": "#965489", "description": "ANSI Bright Magenta" },
-        "cyan": { "hex": "#366F66", "description": "ANSI Cyan (soft eucalyptus sage)" },
-        "bright_cyan": { "hex": "#46887D", "description": "ANSI Bright Cyan" },
-        "white": { "hex": "#D8C8B0", "description": "ANSI White (for dark/colored terminal badges)" },
-        "bright_white": { "hex": "#FCF8F0", "description": "ANSI Bright White" }
+        "black": { "hex": "#2B2622", "description": "ANSI Black" },
+        "bright_black": { "hex": "#645B53", "description": "ANSI Bright Black (readable dim output)" },
+        "red": { "hex": "#9E2F3C", "description": "ANSI Red (deep crimson-rose)" },
+        "bright_red": { "hex": "#B8404E", "description": "ANSI Bright Red" },
+        "green": { "hex": "#236B62", "description": "ANSI Green (mineral-teal)" },
+        "bright_green": { "hex": "#318278", "description": "ANSI Bright Green" },
+        "yellow": { "hex": "#946312", "description": "ANSI Yellow (Juma ochre)" },
+        "bright_yellow": { "hex": "#AE7820", "description": "ANSI Bright Yellow" },
+        "blue": { "hex": "#355D80", "description": "ANSI Blue (sober Noir slate)" },
+        "bright_blue": { "hex": "#46739A", "description": "ANSI Bright Blue" },
+        "magenta": { "hex": "#7A4372", "description": "ANSI Magenta (cocoa-mauve)" },
+        "bright_magenta": { "hex": "#94568B", "description": "ANSI Bright Magenta" },
+        "cyan": { "hex": "#2A6870", "description": "ANSI Cyan" },
+        "bright_cyan": { "hex": "#397F88", "description": "ANSI Bright Cyan" },
+        "white": { "hex": "#D6CEC3", "description": "ANSI White (for dark/colored terminal badges)" },
+        "bright_white": { "hex": "#FAF7F2", "description": "ANSI Bright White" }
       }
     }
   }
