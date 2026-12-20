@@ -1,8 +1,8 @@
 # Juma Theme · Warm Noir Pastel (Dark & Light) 🐾
 
-**Juma Theme** is a **Warm Noir Pastel** color theme family (**Dark & Light**) engineered for **10h+ daily software development sessions**, inspired by **Juma's** coat and colors ([`assets/Juma.jpeg`](./assets/Juma.jpeg)).
+**Juma Theme** is a **Warm Noir Pastel** color theme family (**Dark & Light**) built directly around **5 canonical Juma base colors**, engineered for **10h+ daily software development sessions** ([`assets/Juma.jpeg`](./assets/Juma.jpeg)).
 
-Instead of turning every line into a loud rainbow, **Juma v3.0.0** uses a sober, warm Noir monochrome base for structural noise (`variables`, `properties`, `parameters`, `operators`, `punctuation`, `comments`) and reserves gentle, pastel Juma accents (*caramelo* fur, honey-cream, clay-auburn ear, dusty mauve-rose nose) plus colorblind-safe mineral-teal for what actually needs your focus.
+Instead of turning every line into a loud rainbow, **Juma v3.1.0** uses a sober monochrome café/creme base for structural noise (`variables`, `properties`, `parameters`, `operators`, `punctuation`, `comments`) and reserves gentle, pastel Juma accents plus colorblind-safe mineral-teal for what actually needs your focus.
 
 ![Juma the Mascot](./assets/Juma.jpeg)
 
@@ -10,50 +10,60 @@ Instead of turning every line into a loud rainbow, **Juma v3.0.0** uses a sober,
 
 ---
 
+## 🎯 5 Canonical Base Colors
+
+| Base Color | Hex | Role Across Juma Dark & Juma Light |
+| :--- | :---: | :--- |
+| **Branco Creme** | `#F2EDE7` | Dark active tabs/selection highlights & Light badges |
+| **Mel Suave** | `#DDB17D` | Dark keywords (`9.15:1`), Dark buttons/badges & Light selection wash |
+| **Caramelo Juma** | `#BC7437` | Signature warm UI accent (cursor, active tab top border, activity bar, focus) |
+| **Canela Tostada** | `#874823` | Light keywords (`6.47:1`), Light buttons/badges & Dark debug bar |
+| **Café Profundo** | `#2E1F1B` | Dark active list selection & Light headings/bold/terminal ink |
+
+---
+
 ## 📦 Theme Variants & Architecture
 
 ### 1. VS Code Themes (`themes/vscode/`)
-* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — Warm Noir charcoal canvas (`#161311`) with anti-halation warm bone text (`#E4DDD3`, `13.72:1`), pastel *caramelo* keywords (`#E6AA6C`), honey-cream functions (`#EEDBB0`), clay-auburn types (`#D6867A`), mineral-teal strings (`#7EC2B4`), and dusty mauve-rose constants (`#CE9EC0`).
-* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — Warm Noir alabaster canvas (`#F6F2EC`, zero `#FFFFFF` glare) with warm espresso ink (`#2B2622`, `13.42:1`), toasted *caramelo* keywords (`#9E5B14`), honey-ochre functions (`#6B5118`), chestnut-clay types (`#8C3C3A`), mineral-teal strings (`#236B62`), and cocoa-mauve constants (`#7A4372`).
+* **`Juma Dark`** ([`themes/vscode/juma-dark.json`](./themes/vscode/juma-dark.json)) — **Grafite Noir Quente** canvas (`#181615`) with softened **Branco Creme** text (`#E6DFD6`, `13.65:1`), **Café Profundo** active selection (`#2E1F1B`), **Mel Suave** keywords (`#DDB17D`), **Caramelo Juma** cursor/active accents (`#BC7437`), honey-cream functions (`#F0DFC2`), Canela-coral types (`#DE8C82`), mineral-teal strings (`#95C9B8`), and cocoa-mauve constants (`#CE9FC4`).
+* **`Juma Light`** ([`themes/vscode/juma-light.json`](./themes/vscode/juma-light.json)) — **Papel Alabastro** canvas (`#F7F5F2`, zero `#FFFFFF` glare) with softened **Café Profundo** ink (`#332520`, `13.53:1`), **Canela Tostada** keywords (`#874823`), **Caramelo Juma** cursor/active accents (`#BC7437`), deep Mel Suave functions (`#544816`), rose-cinnamon types (`#8B3552`), mineral-teal strings (`#206A64`), and dusty plum-slate constants (`#5A4A82`).
 
 ### 2. Canonical Color Specification ([`palette/colors.json`](./palette/colors.json)) & Validator ([`scripts/validate.js`](./scripts/validate.js))
-* Single source of truth defining `variants.dark` and `variants.light` across `base`, `text`, `syntax`, `status`, and `ansi`.
-* Run `npm test` to verify JSON validity, 100% Dark/Light parity, WCAG 2.1 AA (`>= 4.5:1`), anti-halation ceiling (`<= 14:1`), pastel chroma ceiling (`<= 0.13`), OKLab core separation (`>= 0.085`), **Deuteranopia & Protanopia CVD status separation (`>= 0.065`)**, and UI state distinctness.
+* Single source of truth defining `base_anchors`, `variants.dark`, and `variants.light` across `base`, `text`, `syntax`, `status`, and `ansi`.
+* Run `npm test` to verify JSON validity, 100% Dark/Light parity, all 5 `base_anchors`, WCAG 2.1 AA (`>= 4.5:1`), anti-halation ceiling (`<= 14:1`), pastel chroma ceiling (`<= 0.13`), OKLab core separation (`>= 0.085`), **Deuteranopia & Protanopia CVD status separation (`>= 0.065`)**, and UI state distinctness.
 
 ---
 
 ## 🛠️ Ergonomic & Accessibility Design
 
 1. **Sober Noir Hierarchy (Anti-Rainbow)**
-   - Variables, properties, operators, punctuation, and comments stay in calm warm grayscale (`OKLab C <= 0.021`), so keywords, functions, types, strings, and constants stand out effortlessly without visual fatigue.
-   - Comments (`4.64:1` Dark / `4.91:1` Light, `italic`) and line numbers (`3.24:1`) remain legible without competing with active code.
+   - Variables, properties, operators, punctuation, and comments stay in calm warm café/creme tones (`OKLab C <= 0.027`), so keywords, functions, types, strings, and constants stand out effortlessly without visual fatigue.
+   - Comments (`5.34:1` Dark / `4.83:1` Light, `italic`) and line numbers (`3.78:1` / `3.24:1`) remain legible without competing with active code.
 
 2. **Colorblind-Safe States (No Red-vs-Green Reliance)**
-   - Errors use **dusty coral-rose / crimson-rose** (`#D86E74` Dark / `#9E2F3C` Light), while additions/success use **mineral-teal** (`#7EC2B4` Dark / `#236B62` Light) and warnings use higher-luminance **Juma amber** (`#E8BE78` / `#946312`) — verified under Deuteranopia & Protanopia simulation, alongside icons, `italic`, `underline`, and `strikethrough` cues.
-
-3. **Balanced Dark & Light Comfort**
-   - Dark (`#161311` / `#E4DDD3`, `13.72:1`) avoids pitch-black OLED halation; Light (`#F6F2EC` / `#2B2622`, `13.42:1`) eliminates `#FFFFFF` glare in bright rooms.
+   - Errors use **coral-rose / crimson-rose** (`#E68388` Dark / `#992938` Light), while additions/success use **mineral-teal** (`#95C9B8` Dark / `#206A64` Light) and warnings use **Mel Suave / deep ochre** (`#ECC88A` / `#8D5F0E`) — verified under Deuteranopia & Protanopia simulation, alongside icons, `italic`, `underline`, and `strikethrough` cues.
 
 ---
 
 ## 🎨 Color Palette Reference
 
-| Token Role | Noir / Juma Role | Juma Dark | Juma Light |
+| Token Role | Anchor / Variation | Juma Dark | Juma Light |
 | :--- | :--- | :---: | :---: |
-| **Main Editor Background** | Warm Noir charcoal / Alabaster | `#161311` | `#F6F2EC` |
-| **Sidebar & Terminal** | Deep Noir surface / Warm sand | `#12100E` | `#EFEAE2` |
-| **Activity & Status Bar** | Outer Noir frame | `#0F0D0B` | `#E7E1D8` |
-| **Primary Foreground** | Warm bone / Warm ink | `#E4DDD3` | `#2B2622` |
-| **Parameters (Italic)** | Noir ash / Noir umber | `#B8ADA1` | `#4F4740` |
-| **Properties & Keys** | Quiet Noir stone | `#CFC5B8` | `#4E463F` |
-| **Keywords & Control** | Juma pastel *caramelo* fur | `#E6AA6C` | `#9E5B14` |
-| **Functions & Methods** | Juma pastel honey-cream | `#EEDBB0` | `#6B5118` |
-| **Types & Classes** | Juma pastel clay-auburn ear | `#D6867A` | `#8C3C3A` |
-| **Strings & Inserted** | Sober mineral-teal (CVD-safe) | `#7EC2B4` | `#236B62` |
-| **Numbers & Constants** | Juma pastel mauve-rose nose | `#CE9EC0` | `#7A4372` |
-| **HTML / JSX Tags** | Pastel warm cinnamon | `#D29274` | `#8A4D34` |
-| **Comments (Italic)** | Discreet Noir umber (WCAG AA) | `#877E75` | `#70685F` |
-| **Errors** | Dusty coral-rose / crimson (CVD-safe) | `#D86E74` | `#9E2F3C` |
+| **Main Editor Background** | Grafite Noir Quente / Papel Alabastro | `#181615` | `#F7F5F2` |
+| **Sidebar & Terminal** | Deeper Graphite / Soft Alabaster | `#141211` | `#F0ECE6` |
+| **Activity & Status Bar** | Outer Noir frame | `#100F0E` | `#E7E2DA` |
+| **Primary Foreground** | Softened Branco Creme / Café Profundo | `#E6DFD6` | `#332520` |
+| **Cursor & Active Borders** | Caramelo Juma | `#BC7437` | `#BC7437` |
+| **Parameters (Italic)** | Warm graphite ash / umber | `#C4BAB0` | `#584943` |
+| **Properties & Keys** | Quiet stone | `#D6CEC5` | `#54453E` |
+| **Keywords & Control** | Mel Suave / Canela Tostada | `#DDB17D` | `#874823` |
+| **Functions & Methods** | Luminous Mel / Deep Mel ochre | `#F0DFC2` | `#544816` |
+| **Types & Classes** | Pastel Canela-Coral / Rose-Cinnamon | `#DE8C82` | `#8B3552` |
+| **Strings & Inserted** | Mineral-teal (CVD-safe) | `#95C9B8` | `#206A64` |
+| **Numbers & Constants** | Cocoa-mauve / Dusty plum-slate | `#CE9FC4` | `#5A4A82` |
+| **HTML / JSX Tags** | Lifted / Deepened Caramelo | `#D89A6A` | `#965120` |
+| **Comments (Italic)** | Discreet umber (WCAG AA) | `#948A82` | `#786961` |
+| **Errors** | Coral-rose / Crimson (CVD-safe) | `#E68388` | `#992938` |
 
 ---
 
@@ -66,7 +76,7 @@ Instead of turning every line into a loud rainbow, **Juma v3.0.0** uses a sober,
    git clone https://github.com/bentodvictor/juma-theme.git
    cd juma-theme
    ```
-2. Validate contrast, pastel chroma, CVD safety & Dark/Light parity:
+2. Validate contrast, base anchors, pastel chroma, CVD safety & Dark/Light parity:
    ```bash
    npm test
    ```
@@ -74,7 +84,7 @@ Instead of turning every line into a loud rainbow, **Juma v3.0.0** uses a sober,
    ```bash
    npx @vscode/vsce package
    ```
-4. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-3.0.0.vsix`.
+4. In your editor, open Extensions (`Ctrl+Shift+X`), click `...` -> **Install from VSIX...**, and select `juma-theme-3.1.0.vsix`.
 
 ### Automatic Day / Night Switching in `settings.json`
 
@@ -96,7 +106,7 @@ Pair **Juma Dark** and **Juma Light** with the **[Neni Font](https://github.com/
 
 ## 🌐 Web Specimen & Playground
 
-Open [`index.html`](./index.html) in any browser to test both variants live across **TypeScript**, **C#**, **Python**, **Rust**, and **SQL / JSON**, plus CVD-safe status badges, Terminal ANSI preview, and click-to-copy swatches.
+Open [`index.html`](./index.html) in any browser to test both variants live across **TypeScript**, **C#**, **Python**, **Rust**, and **SQL / JSON**, plus the 5 Canonical Base Colors bar, CVD-safe status badges, Terminal ANSI preview, and click-to-copy swatches.
 
 ---
 
@@ -109,4 +119,4 @@ Juma Theme is distributed under the **MIT License**. See [LICENSE](./LICENSE) fo
 ## 🤝 Credits
 
 - **[Neni Font](https://github.com/bentodvictor/neni-mono):** The companion ergonomic developer font engineered for 10h+ coding sessions.
-- **Juma:** The best dog and coding companion in the world, whose *caramelo* coat, honey highlights, and mauve-rose nose inspired the warm accents in this Noir theme family. 🐾
+- **Juma:** The best dog and coding companion in the world, whose Branco Creme, Mel Suave, Caramelo, Canela Tostada, and Café Profundo tones define this theme family. 🐾

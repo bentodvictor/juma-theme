@@ -5,6 +5,16 @@ All notable changes to the **Juma Theme** project will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-19
+
+### Changed
+- **5 Canonical Juma Base Anchors (`palette/colors.json`, `themes/vscode/juma-dark.json`, `themes/vscode/juma-light.json`)**:
+  - Anchored both **Juma Dark** and **Juma Light** directly on Victor's 5 base colors and their tonal variations: **Branco Creme** (`#F2EDE7`), **Mel Suave** (`#DDB17D`), **Caramelo Juma** (`#BC7437`), **Canela Tostada** (`#874823`), and **Café Profundo** (`#2E1F1B`).
+  - **Juma Dark** uses **Grafite Noir Quente** (`#181615`) as canvas, softened **Branco Creme** (`#E6DFD6`, `13.65:1`) as primary foreground, **Café Profundo** (`#2E1F1B`) for active list selection, **Mel Suave** (`#DDB17D`, `9.15:1`) as keywords, and **Caramelo Juma** (`#BC7437`, `4.89:1` AA) for cursor/active borders.
+  - **Juma Light** uses **Papel Alabastro** (`#F7F5F2`) as canvas, softened **Café Profundo** (`#332520`, `13.53:1`) as primary ink, **Canela Tostada** (`#874823`, `6.47:1`) as keywords, **Mel Suave** (`#DDB17D55`) as selection wash, and **Caramelo Juma** (`#BC7437`) for cursor/active borders.
+  - Preserved all Noir anti-rainbow, WCAG AA (`>= 4.5:1`), anti-halation (`13.65:1` / `13.53:1`), pastel chroma (`<= 0.12`), OKLab separation (`>= 0.090`), and Deuteranopia/Protanopia CVD status safety (`>= 0.072`).
+- **Validator & Specimen (`scripts/validate.js`, `index.html`)**: Enforced presence of all 5 `base_anchors` and added a dedicated **5 Canonical Base Colors** bar to the web specimen.
+
 ## [3.0.0] - 2026-12-18
 
 ### Changed

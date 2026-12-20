@@ -128,14 +128,21 @@ const pkg = readJson('package.json');
 const palette = readJson('palette/colors.json');
 const dark = readJson('themes/vscode/juma-dark.json');
 const light = readJson('themes/vscode/juma-light.json');
+const darkRaw = fs.readFileSync(path.join(ROOT, 'themes/vscode/juma-dark.json'), 'utf8').toUpperCase();
+const lightRaw = fs.readFileSync(path.join(ROOT, 'themes/vscode/juma-light.json'), 'utf8').toUpperCase();
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-// 1. Version & asset checks
+// 1. Version, asset, & canonical 5 base anchor checks
 assert(pkg.version === palette.version, `Version mismatch: package.json (${pkg.version}) vs palette/colors.json (${palette.version})`);
 assert(fs.existsSync(path.join(ROOT, pkg.icon)), `Missing package.json icon file: ${pkg.icon}`);
 assert(fs.existsSync(path.join(ROOT, 'assets/neni-juma-bg.jpeg')), `Missing repo wallpaper asset: assets/neni-juma-bg.jpeg`);
 for (const entry of pkg.contributes.themes) {
   assert(fs.existsSync(path.join(ROOT, entry.path)), `Missing contributed theme file: ${entry.path}`);
+}
+for (const [anchorName, anchorHex] of Object.entries(palette.base_anchors || {})) {
+  const h = anchorHex.toUpperCase();
+  assert(darkRaw.includes(h) || lightRaw.includes(h), `Base anchor ${anchorName} (${h}) not used in Dark or Light theme`);
+  assert(html.toUpperCase().includes(h), `Base anchor ${anchorName} (${h}) missing in index.html`);
 }
 
 // 2. Dark & Light structural parity
